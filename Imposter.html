@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Imposter">
+<title>Imposter: Desi Edition</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎭%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6EF; --ink:#37364A; --card:#FFFFFF; --soft:#F2EBE3; --muted:#6C6B82;
+  --line:#CFC7D9; --shadow:rgba(55,54,74,.14); --danger:#B04668; --focus:#6D8FD6;
+  --peach:#FFD6C0; --rose:#F8C9D4; --mint:#C9EBDB; --sky:#CFE3F8; --lav:#DDD3F4; --butter:#FFF0B8;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1D1E2F; --ink:#F1EDF7; --card:#282A42; --soft:#33364F; --muted:#B4B2CC;
+    --line:#4A4D6B; --shadow:rgba(0,0,0,.35); --danger:#FF9DB8; --focus:#8FB0F0;
+    --peach:#6B4A3E; --rose:#6E3F52; --mint:#35604F; --sky:#36557A; --lav:#54497E; --butter:#6F6334;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1D1E2F; --ink:#F1EDF7; --card:#282A42; --soft:#33364F; --muted:#B4B2CC;
+  --line:#4A4D6B; --shadow:rgba(0,0,0,.35); --danger:#FF9DB8; --focus:#8FB0F0;
+  --peach:#6B4A3E; --rose:#6E3F52; --mint:#35604F; --sky:#36557A; --lav:#54497E; --butter:#6F6334;
+  color-scheme: dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:500 17px/1.45 'Hind',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.bunting{height:30px;margin-top:2px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='30' viewBox='0 0 200 30'%3E%3Cpath d='M0 0h40L20 28z' fill='%23F4B8C6'/%3E%3Cpath d='M40 0h40L60 28z' fill='%23FFD1B0'/%3E%3Cpath d='M80 0h40l-20 28z' fill='%23BFE6D3'/%3E%3Cpath d='M120 0h40l-20 28z' fill='%23BFD9F5'/%3E%3Cpath d='M160 0h40l-20 28z' fill='%23D5C9F2'/%3E%3C/svg%3E") repeat-x 0 0/200px 30px}
+#app{max-width:480px;margin:0 auto;padding:12px 16px 40px}
+.screen{display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:'Rozha One',Georgia,serif;font-weight:400;margin:0;line-height:1.1}
+h2{font-size:28px} h3{font-size:20px}
+p{margin:0}
+.muted{color:var(--muted)} .center{text-align:center}
+
+.hero{padding:18px 0 4px}
+.hero h1{font-size:62px;letter-spacing:-.5px}
+.hero .tag{font:700 20px/1.2 'Hind',sans-serif;color:var(--muted);margin-top:4px}
+.hero .sub{margin-top:10px;max-width:34ch}
+.foot{font-size:15px;color:var(--muted)}
+
+.topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:44px}
+.topbar .tb-title{font:700 17px/1 'Hind',sans-serif}
+.back{background:none;border:0;color:var(--ink);font:700 16px/1 'Hind',sans-serif;padding:10px 0;cursor:pointer;justify-self:start}
+
+.btn{font:700 18px/1 'Hind',system-ui,sans-serif;min-height:56px;padding:0 20px;border-radius:16px;border:2px solid var(--line);background:var(--peach);color:var(--ink);box-shadow:0 4px 0 var(--shadow);width:100%;cursor:pointer}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.lav{background:var(--lav)} .btn.mint{background:var(--mint)} .btn.rose{background:var(--rose)} .btn.sky{background:var(--sky)}
+.btn.ghost{background:var(--card)}
+.btn.small{min-height:44px;font-size:16px;width:auto;padding:0 16px;box-shadow:0 3px 0 var(--shadow)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+.tiles{display:flex;flex-direction:column;gap:16px}
+.tile{display:grid;grid-template-columns:56px 1fr;gap:4px 14px;align-items:center;text-align:left;border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 5px 0 var(--shadow);color:var(--ink);cursor:pointer;font-family:inherit;width:100%}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--shadow)}
+.tile.rose{background:var(--rose)} .tile.mint{background:var(--mint)}
+.tile .ic{font-size:40px;grid-row:span 2;text-align:center}
+.tile .t{font:400 24px/1.1 'Rozha One',Georgia,serif}
+.tile .d{font-size:15px;line-height:1.35}
+
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 4px 0 var(--shadow)}
+.label{font:700 16px/1.2 'Hind',sans-serif;margin-bottom:8px;display:block}
+.sublabel{font:700 14px/1.2 'Hind',sans-serif;color:var(--muted);margin:12px 0 8px;display:block}
+.field{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:600 18px 'Hind',sans-serif;height:52px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input.codein{text-transform:uppercase;letter-spacing:.35em;text-align:center;font-size:24px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--lav);border-radius:999px;padding:6px 8px 6px 14px;font-weight:700}
+.chip button{background:none;border:0;color:var(--ink);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{display:flex;align-items:center;gap:8px;text-align:left;font:700 15px/1.2 'Hind',sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:52px;cursor:pointer}
+.cat .e{font-size:22px}
+.cat[aria-pressed=true]{background:var(--lav);border-color:var(--ink);box-shadow:0 3px 0 var(--shadow)}
+
+.seg{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--ink);font:700 16px 'Hind',sans-serif;cursor:pointer}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--lav)}
+.seg button:disabled{opacity:.45;cursor:not-allowed}
+
+.who{font:400 40px/1.1 'Rozha One',Georgia,serif;overflow-wrap:anywhere}
+
+.secret{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;min-height:320px;padding:22px;text-align:center;border:2px solid var(--line);border-radius:26px;box-shadow:0 6px 0 var(--shadow);color:var(--ink);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:pointer}
+.secret .s-cat{font:700 15px/1 'Hind',sans-serif;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:7px 14px}
+.secret .s-big{font:400 42px/1.05 'Rozha One',Georgia,serif}
+.secret .s-word{font:400 40px/1.1 'Rozha One',Georgia,serif;overflow-wrap:anywhere}
+.secret .s-small{font-weight:700}
+.secret .s-note{font-size:16px;max-width:26ch}
+.secret.cover{background:repeating-linear-gradient(45deg,var(--peach) 0 16px,var(--butter) 16px 32px)}
+.secret.crew{background:var(--mint)}
+.secret.imp{background:var(--rose)}
+
+.starter{display:flex;align-items:center;gap:12px;background:var(--butter);border:2px solid var(--line);border-radius:16px;padding:12px 16px}
+.starter .em{font-size:28px}
+.starter strong{font:400 24px/1.1 'Rozha One',Georgia,serif;display:block}
+.order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:o}
+.order li{counter-increment:o;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700}
+.order li::before{content:counter(o);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sky);font-size:15px}
+.order li:first-child{background:var(--butter)}
+.clock{font:400 62px/1 'Rozha One',Georgia,serif;text-align:center;font-variant-numeric:tabular-nums}
+
+.room{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.code{font:400 40px/1 'Rozha One',Georgia,serif;letter-spacing:.18em}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700}
+.row .x{background:none;border:0;color:var(--danger);font:700 15px 'Hind',sans-serif;cursor:pointer;padding:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7CC8A3;margin-right:8px}
+.dot.off{background:#C9C4D6}
+.badge{font:700 13px/1 'Hind',sans-serif;border-radius:999px;padding:5px 10px;background:var(--lav)}
+.votebtn{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:0 16px;min-height:56px;font:700 18px 'Hind',sans-serif;cursor:pointer}
+.votebtn[aria-pressed=true]{background:var(--rose);border-color:var(--ink)}
+.result{border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 5px 0 var(--shadow);text-align:center}
+.result.win{background:var(--mint)} .result.lose{background:var(--rose)}
+.result h2{font-size:30px;margin-bottom:6px}
+.err{color:var(--danger);font-weight:700}
+.note{background:var(--sky);border-radius:14px;padding:10px 14px;font-size:15px}
+.stack{display:flex;flex-direction:column;gap:12px}
+</style>
+</head>
+<body>
+<div class="bunting" aria-hidden="true"></div>
+<div id="app"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+"use strict";
+
+/* ---------- Word packs ---------- */
+const CATS = [
+  /* Across India */
+  {id:"street", group:"india", emoji:"🥟", name:"Street food", words:["Pani puri","Vada pav","Chole bhature","Pav bhaji","Samosa","Jalebi","Momos","Kachori","Bhel puri","Aloo tikki","Dahi puri","Misal pav","Litti chokha","Egg roll","Kulfi","Dabeli","Rasgulla","Gulab jamun","Sev puri","Kathi roll"]},
+  {id:"meals", group:"india", emoji:"🍛", name:"Meals and curries", words:["Hyderabadi biryani","Butter chicken","Paneer tikka","Rajma chawal","Dal makhani","Masala dosa","Idli sambar","Palak paneer","Thali","Poha","Upma","Aloo paratha","Fish curry","Dhokla","Khichdi","Rogan josh","Appam","Chicken tikka","Curd rice","Pongal"]},
+  {id:"cities", group:"india", emoji:"🏙️", name:"Cities and places", words:["Mumbai","Delhi","Jaipur","Goa","Varanasi","Kolkata","Bengaluru","Hyderabad","Chennai","Shimla","Manali","Udaipur","Rishikesh","Amritsar","Kochi","Agra","Darjeeling","Pondicherry","Ladakh","Mysuru"]},
+  {id:"monuments", group:"india", emoji:"🕌", name:"Monuments", words:["Taj Mahal","Red Fort","India Gate","Qutub Minar","Gateway of India","Hawa Mahal","Charminar","Golden Temple","Lotus Temple","Konark Sun Temple","Hampi","Ajanta Caves","Victoria Memorial","Mysore Palace","Meenakshi Temple","Amer Fort","Sanchi Stupa","Khajuraho","Howrah Bridge","Statue of Unity"]},
+  {id:"movies", group:"india", emoji:"🎬", name:"Bollywood films", words:["Sholay","3 Idiots","Lagaan","Dangal","Gully Boy","Andaz Apna Apna","Munna Bhai MBBS","Jab We Met","Chak De India","PK","Queen","Baahubali","RRR","Kuch Kuch Hota Hai","Dil Chahta Hai","Hera Pheri","Om Shanti Om","Swades","Zindagi Na Milegi Dobara","Dilwale Dulhania Le Jayenge"]},
+  {id:"stars", group:"india", emoji:"⭐", name:"Film stars", words:["Shah Rukh Khan","Amitabh Bachchan","Deepika Padukone","Salman Khan","Aamir Khan","Priyanka Chopra","Ranveer Singh","Alia Bhatt","Akshay Kumar","Kareena Kapoor","Hrithik Roshan","Katrina Kaif","Ranbir Kapoor","Madhuri Dixit","Allu Arjun","Anushka Sharma","Ajay Devgn","Kajol","Sridevi","Prabhas"]},
+  {id:"cricket", group:"india", emoji:"🏏", name:"Cricket", words:["Virat Kohli","MS Dhoni","Sachin Tendulkar","Rohit Sharma","Eden Gardens","Wankhede","IPL","Mumbai Indians","Yorker","Googly","Helicopter shot","Third umpire","Super over","Ranji Trophy","Wicketkeeper","Doosra","Net practice","World Cup","Powerplay","Royal Challengers"]},
+  {id:"festivals", group:"india", emoji:"🪔", name:"Festivals", words:["Diwali","Holi","Eid","Navratri","Durga Puja","Ganesh Chaturthi","Raksha Bandhan","Onam","Baisakhi","Lohri","Karva Chauth","Makar Sankranti","Dussehra","Christmas","Ugadi","Bihu","Chhath Puja","Janmashtami","Rath Yatra","Vishu"]},
+  {id:"desi", group:"india", emoji:"🛺", name:"Desi life", words:["Auto rickshaw","Cutting chai","Pressure cooker","Jugaad","Local train","Dabbawala","Kirana store","Sabzi mandi","Mehendi","Baraat","Shaadi card","Sharma ji’s son","Tiffin box","Dupatta","Chappal","Power cut","Rangoli","Aarti","Scooter","Matchmaking aunty"]},
+  {id:"animals", group:"india", emoji:"🐅", name:"Wildlife", words:["Bengal tiger","Indian elephant","Peacock","King cobra","Snow leopard","One-horned rhino","Sloth bear","Langur","Nilgai","Gharial","Asiatic lion","Camel","Mongoose","Parrot","Rhesus monkey","Water buffalo","Hornbill","Red panda","Chital","Blackbuck"]},
+  /* Tamil special */
+  {id:"tfood", group:"tamil", emoji:"🫓", name:"Tamil food", words:["Idli","Dosa","Sambar","Rasam","Venn pongal","Chettinad chicken","Kothu parotta","Filter coffee","Murukku","Payasam","Medu vada","Kuzhi paniyaram","Curd rice","Lemon rice","Idiyappam","Jigarthanda","Ambur biryani","Adai","Banana chips","Sundal","Sakkarai pongal","Rava kesari","Parotta salna","Mutton chukka"]},
+  {id:"tplaces", group:"tamil", emoji:"🛕", name:"Tamil Nadu places", words:["Marina Beach","Madurai","Ooty","Kodaikanal","Rameswaram","Kanyakumari","Thanjavur","Mahabalipuram","Coimbatore","Trichy","Yercaud","Courtallam","Chidambaram","Kumbakonam","Hogenakkal Falls","Meenakshi Amman Temple","Brihadeeswarar Temple","Vivekananda Rock","Pamban Bridge","Shore Temple","Velankanni","Mudumalai","Yelagiri","Dhanushkodi"]},
+  {id:"tfilms", group:"tamil", emoji:"🎞️", name:"Tamil films", words:["Vikram","Jailer","Kaithi","Master","Asuran","Soorarai Pottru","Vada Chennai","Ponniyin Selvan","Baasha","Enthiran","Anniyan","Mersal","Thuppakki","Sivaji","Vikram Vedha","Super Deluxe","96","Kaakha Kaakha","Nayakan","Thalapathi","Padayappa","Ghilli","Pariyerum Perumal","Jai Bhim","Leo"]},
+  {id:"tstars", group:"tamil", emoji:"🎤", name:"Tamil stars and music", words:["Rajinikanth","Kamal Haasan","Vijay","Ajith Kumar","Suriya","Dhanush","Nayanthara","Trisha","Vijay Sethupathi","Sivakarthikeyan","Simbu","A. R. Rahman","Ilaiyaraaja","Anirudh","Karthi","Jyothika","Sai Pallavi","Yuvan Shankar Raja","Lokesh Kanagaraj","Mani Ratnam"]},
+  {id:"tculture", group:"tamil", emoji:"🌾", name:"Tamil culture", words:["Jallikattu","Kolam","Thai Pongal","Tamil New Year","Karthigai Deepam","Aadi Perukku","Golu","Bharatanatyam","Silambam","Veshti","Kanjeevaram saree","Malli poo","Nadaswaram","Thavil","Kavadi","Thaipusam","Parai drums","Margazhi music season","Kabaddi","Pongal pot","Sugarcane","Oyilattam"]},
+  {id:"tchennai", group:"tamil", emoji:"🚌", name:"Chennai life", words:["MTC bus","Marina sundal","Filter coffee tumbler","Chepauk","T Nagar","Besant Nagar","Elliot’s Beach","Mylapore","Kapaleeshwarar Temple","Chennai Metro","Egmore","Anna Salai","Madras Central","Cooum river","Auto meter","Saravana Stores","Sangeetha season","Chennai Super Kings","Express Avenue","Guindy","Pallikaranai","Vadapalani","Tidel Park","Ranganathan Street"]}
+];
+const catById = id => CATS.find(c=>c.id===id);
+function pickCat(sel){
+  if(sel==="mix") return pick(CATS);
+  if(sel==="tmix") return pick(CATS.filter(c=>c.group==="tamil"));
+  return catById(sel);
+}
+
+/* ---------- Helpers ---------- */
+const rand = n => Math.floor(Math.random()*n);
+const pick = a => a[rand(a.length)];
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=rand(i+1); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+const mmss = ms => { const s=Math.max(0,Math.ceil(ms/1000)); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); };
+function ls(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } }
+function h(tag, props, ...kids){
+  const el=document.createElement(tag);
+  for(const k in (props||{})){
+    const v=props[k]; if(v==null||v===false) continue;
+    if(k==="class") el.className=v;
+    else if(k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if(k==="disabled") el.disabled=true;
+    else el.setAttribute(k, v===true?"":v);
+  }
+  for(const c of kids.flat()){ if(c==null||c===false) continue; el.append(c.nodeType? c : document.createTextNode(String(c))); }
+  return el;
+}
+const cleanName = s => String(s||"").replace(/\s+/g," ").trim().slice(0,14);
+
+/* ---------- State ---------- */
+const S = {
+  screen:"home", holding:false, dirty:false,
+  local:{players:[], cat:"mix", imps:1, game:null, idx:0, seen:false, revealed:false, mins:3, timerEnd:null}
+};
+const N = {name:ls("imp_name")||"", codeInput:ls("imp_code")||"", err:"", busy:false, peer:null, conn:null, isHost:false, code:"", state:null, seenRound:-1};
+const myToken = ls("imp_token") || (()=>{ const t=Math.random().toString(36).slice(2,10)+Date.now().toString(36); ls("imp_token",t); return t; })();
+let G=null;                 // host-only authoritative game state
+let clockTimer=null, wakeLock=null;
+const PREFIX="imposter-desi-v1-";
+
+function go(screen){ S.screen=screen; render(); window.scrollTo(0,0); }
+
+/* ---------- Shared UI ---------- */
+const shell = (...kids) => h("div",{class:"screen"}, ...kids);
+function topbar(title, back){
+  return h("div",{class:"topbar"},
+    back? h("button",{class:"back","aria-label":"Go back",onclick:back},"‹ Back") : h("span"),
+    h("span",{class:"tb-title"},title), h("span"));
+}
+function seg(options, value, onPick){
+  return h("div",{class:"seg",role:"group"}, options.map(o=>
+    h("button",{type:"button","aria-pressed":String(o.v===value),disabled:o.disabled,onclick:()=>onPick(o.v)},o.label)));
+}
+function catGrid(selected, onPick){
+  const btn = c => h("button",{class:"cat",type:"button","aria-pressed":String(c.id===selected),onclick:()=>onPick(c.id)},
+    h("span",{class:"e"},c.emoji), h("span",null,c.name));
+  return h("div",null,
+    h("div",{class:"grid2"}, btn({id:"mix",emoji:"🎲",name:"Surprise me"}), btn({id:"tmix",emoji:"🌴",name:"Tamil surprise"})),
+    h("span",{class:"sublabel"},"Across India"),
+    h("div",{class:"grid2"}, CATS.filter(c=>c.group==="india").map(btn)),
+    h("span",{class:"sublabel"},"Tamil special"),
+    h("div",{class:"grid2"}, CATS.filter(c=>c.group==="tamil").map(btn)));
+}
+
+/* Press-and-hold card: shows while the finger is down, hides on release. */
+function holdCard({emoji,catName,role,word,onFirst}){
+  const el=h("div",{class:"secret cover",role:"button",tabindex:"0","aria-label":"Press and hold to see your word"});
+  let shown=false, timer=null;
+  const pill=()=>h("span",{class:"s-cat"},emoji+" "+catName);
+  const paint=()=>{
+    if(shown){
+      el.className="secret "+(role==="imposter"?"imp":"crew");
+      el.replaceChildren(pill(), ...(role==="imposter"
+        ? [h("span",{class:"s-big"},"IMPOSTER"), h("span",{class:"s-note"},"You don’t know the word. Listen, bluff and blend in.")]
+        : [h("span",{class:"s-small"},"The word is"), h("span",{class:"s-word"},word)]));
+    } else {
+      el.className="secret cover";
+      el.replaceChildren(pill(), h("span",{class:"s-big"},"Hold to reveal"), h("span",{class:"s-note"},"Let go to hide it. Make sure nobody is looking."));
+    }
+  };
+  const show=()=>{ if(shown) return; shown=true; S.holding=true; paint(); if(onFirst) onFirst(); };
+  const hide=()=>{ clearTimeout(timer); timer=null; if(!shown) return; shown=false; S.holding=false; paint(); if(S.dirty){ S.dirty=false; render(); } };
+  window._hideCard=hide;
+  el.addEventListener("pointerdown",e=>{ e.preventDefault(); try{ el.setPointerCapture(e.pointerId); }catch(x){} clearTimeout(timer); timer=setTimeout(show,180); });
+  ["pointerup","pointercancel","pointerleave","lostpointercapture"].forEach(ev=>el.addEventListener(ev,hide));
+  el.addEventListener("contextmenu",e=>e.preventDefault());
+  el.addEventListener("keydown",e=>{ if((e.key===" "||e.key==="Enter") && !e.repeat){ e.preventDefault(); show(); } });
+  el.addEventListener("keyup",e=>{ if(e.key===" "||e.key==="Enter") hide(); });
+  paint();
+  return el;
+}
+document.addEventListener("visibilitychange",()=>{ if(document.hidden && window._hideCard) window._hideCard(); });
+
+function starterBanner(name){
+  return h("div",{class:"starter"}, h("span",{class:"em"},"👉"),
+    h("div",null, h("span",{class:"muted",style:"font-size:14px;font-weight:700"},"Who starts"), h("strong",null,name+" goes first")));
+}
+
+/* ---------- HOME ---------- */
+const tile=(color,icon,title,desc,onclick)=>h("button",{class:"tile "+color,type:"button",onclick},
+  h("span",{class:"ic"},icon), h("span",{class:"t"},title), h("span",{class:"d"},desc));
+function viewHome(){
+  return shell(
+    h("header",{class:"hero"},
+      h("h1",null,"Imposter"),
+      h("p",{class:"tag"},"Desi Edition"),
+      h("p",{class:"sub"},"Everyone gets the same word except one person. Find the fake before the chai gets cold.")),
+    h("div",{class:"tiles"},
+      tile("rose","📱","Same phone","Pass one phone around the circle. Works without internet.",()=>go("local-setup")),
+      tile("mint","🤝","Own phones","Friends join with a room code and see their word on their own screen.",()=>go("online-entry"))),
+    h("p",{class:"foot"},"3 to 12 players. Words from Indian street food, cities, cinema and cricket, plus Tamil food, places, films and culture.")
+  );
+}
+
+/* ---------- LOCAL MODE ---------- */
+function addPlayer(){
+  const L=S.local, inp=document.getElementById("pn"); if(!inp) return;
+  const name=cleanName(inp.value); if(!name) return;
+  if(L.players.length>=12 || L.players.some(p=>p.toLowerCase()===name.toLowerCase())){ inp.value=""; return; }
+  L.players.push(name); if(L.players.length<5) L.imps=1;
+  S.focusName=true; render();
+}
+function viewLocalSetup(){
+  const L=S.local, n=L.players.length;
+  const input=h("input",{type:"text",id:"pn",placeholder:"Add a player name",maxlength:"14",autocomplete:"off","aria-label":"Player name",
+    onkeydown:e=>{ if(e.key==="Enter"){ e.preventDefault(); addPlayer(); } }});
+  return shell(
+    topbar("Same phone",()=>go("home")),
+    h("div",{class:"card stack"},
+      h("label",{class:"label",for:"pn"},"Players ("+n+" of 12)"),
+      h("div",{class:"field"}, input, h("button",{class:"btn small",type:"button",onclick:addPlayer},"Add")),
+      n? h("div",{class:"chips"}, L.players.map((p,i)=>
+          h("span",{class:"chip"},p,h("button",{type:"button","aria-label":"Remove "+p,onclick:()=>{ L.players.splice(i,1); if(L.players.length<5) L.imps=1; render(); }},"×"))))
+        : h("p",{class:"muted"},"Add at least 3 players to begin.")),
+    h("div",null, h("span",{class:"label"},"Word pack"), catGrid(L.cat, id=>{ L.cat=id; render(); })),
+    h("div",null, h("span",{class:"label"},"Number of imposters"),
+      seg([{v:1,label:"1"},{v:2,label:"2",disabled:n<5}], L.imps, v=>{ L.imps=v; render(); }),
+      n<5? h("p",{class:"muted",style:"margin-top:6px;font-size:15px"},"Two imposters unlock at 5 players."):null),
+    h("button",{class:"btn lav",type:"button",disabled:n<3,onclick:startLocal},"Deal the cards")
+  );
+}
+function startLocal(){
+  const L=S.local, n=L.players.length; if(n<3) return;
+  const cat=pickCat(L.cat), imps=new Set(); while(imps.size<L.imps) imps.add(rand(n));
+  L.game={cat, word:pick(cat.words), imps:[...imps], order:shuffle([...Array(n).keys()])};
+  L.idx=0; L.seen=false; L.revealed=false; L.timerEnd=null;
+  go("local-turn");
+}
+function viewLocalTurn(){
+  const L=S.local, g=L.game, name=L.players[L.idx], isImp=g.imps.includes(L.idx), last=L.idx===L.players.length-1;
+  const next=h("button",{class:"btn "+(last?"mint":""),id:"nextbtn",type:"button",disabled:!L.seen,
+    onclick:()=>{ L.seen=false; L.idx++; if(L.idx>=L.players.length) go("local-discuss"); else go("local-turn"); }},
+    last? "Done. Start the discussion" : "Next player");
+  return shell(
+    topbar("Player "+(L.idx+1)+" of "+L.players.length),
+    h("div",null, h("p",{class:"muted"},"This card is for"), h("p",{class:"who"},name)),
+    holdCard({emoji:g.cat.emoji,catName:g.cat.name,role:isImp?"imposter":"crew",word:g.word,
+      onFirst:()=>{ L.seen=true; const b=document.getElementById("nextbtn"); if(b) b.disabled=false; }}),
+    h("p",{class:"muted center"},L.seen?"Seen it? Pass the phone on.":"Press and hold the card. Let go to hide it."),
+    next
+  );
+}
+function viewLocalDiscuss(){
+  const L=S.local, g=L.game, running=!!L.timerEnd;
+  return shell(
+    topbar("Discussion"),
+    starterBanner(L.players[g.order[0]]),
+    h("div",{class:"note"},"Category: "+g.cat.emoji+" "+g.cat.name+". Give one clue each, then argue about who’s faking."),
+    h("div",null, h("h3",{style:"margin-bottom:10px"},"Speaking order"),
+      h("ol",{class:"order"}, g.order.map(i=>h("li",null,L.players[i])))),
+    h("div",{class:"card stack"},
+      running? h("div",{class:"clock",id:"clock","data-end":String(L.timerEnd)},mmss(L.timerEnd-Date.now()))
+             : h("div",{class:"clock"},mmss(L.mins*60000)),
+      !running? seg([{v:2,label:"2 min"},{v:3,label:"3 min"},{v:5,label:"5 min"}],L.mins,v=>{ L.mins=v; render(); }):null,
+      h("button",{class:"btn ghost",type:"button",onclick:()=>{ L.timerEnd=running?null:Date.now()+L.mins*60000; render(); }},running?"Stop timer":"Start timer")),
+    h("button",{class:"btn rose",type:"button",onclick:()=>{ L.timerEnd=null; go("local-reveal"); }},"Vote and reveal")
+  );
+}
+function viewLocalReveal(){
+  const L=S.local, g=L.game;
+  return shell(
+    topbar("Reveal"),
+    !L.revealed
+      ? [h("div",{class:"card center stack"}, h("h2",null,"Time to vote"), h("p",null,"Count down from three and everyone points at who they think is the imposter. The person with the most fingers on them is out.")),
+         h("button",{class:"btn rose",type:"button",onclick:()=>{ L.revealed=true; render(); }},"Reveal the imposter")]
+      : [h("div",{class:"result lose"},
+           h("h2",null,g.imps.length>1?"The imposters were":"The imposter was"),
+           h("p",{style:"font:400 34px/1.15 'Rozha One',Georgia,serif;margin:6px 0"},g.imps.map(i=>L.players[i]).join(" and ")),
+           h("p",null,"The word was “"+g.word+"” ("+g.cat.name+")")),
+         h("p",{class:"muted center"},"If the imposter was caught, they still get one guess at the word."),
+         h("button",{class:"btn",type:"button",onclick:startLocal},"Play again, same players"),
+         h("button",{class:"btn ghost",type:"button",onclick:()=>go("local-setup")},"Change players or pack"),
+         h("button",{class:"btn ghost",type:"button",onclick:()=>go("home")},"Home")]
+  );
+}
+
+/* ---------- ONLINE: networking (host is the hub) ---------- */
+function makeCode(){ const A="ABCDEFGHJKLMNPQRSTUVWXYZ"; let s=""; for(let i=0;i<4;i++) s+=A[rand(A.length)]; return s; }
+function uniqueName(name){
+  let base=cleanName(name)||"Player", n=base, i=2;
+  while(G.players.some(p=>p.name.toLowerCase()===n.toLowerCase())) n=base.slice(0,11)+" "+(i++);
+  return n;
+}
+function outcome(gp){
+  const imps=gp.filter(p=>p.role==="imposter"), n=imps.length, tally={};
+  gp.forEach(p=>{ if(p.vote) tally[p.vote]=(tally[p.vote]||0)+1; });
+  const ranked=gp.slice().sort((a,b)=>(tally[b.token]||0)-(tally[a.token]||0));
+  const top=ranked.slice(0,n), next=ranked[n];
+  const tie=!!next && n>0 && (tally[next.token]||0)===(tally[top[n-1].token]||0);
+  const caught=!tie && top.length===n && top.every(p=>p.role==="imposter" && (tally[p.token]||0)>0);
+  return {imps,tally,ranked,caught};
+}
+function viewFor(token){
+  const me=G.players.find(p=>p.token===token);
+  const live=G.phase!=="lobby";
+  const inRound=p=>live && p.round===G.round;
+  const v={ code:G.code, phase:G.phase, round:G.round, hostId:G.hostToken, you:token, settings:G.settings, cat:G.cat, order:G.order,
+    discussLeft: G.discussEnd? Math.max(0,G.discussEnd-Date.now()) : null,
+    players:G.players.map(p=>({id:p.token,name:p.name,online:p.online,inRound:inRound(p),seen:p.seen,voted:!!p.vote})),
+    me: me? {role:me.role,word:me.word,vote:me.vote,inRound:inRound(me)} : null };
+  if(G.phase==="result"){
+    const gp=G.players.filter(inRound), o=outcome(gp);
+    v.result={imps:o.imps.map(p=>p.token), word:(gp.find(p=>p.role==="crew")||{}).word, caught:o.caught, tally:o.tally, ranked:o.ranked.map(p=>p.token)};
+  }
+  return v;
+}
+const finalize = v => { v.endLocal = v.discussLeft!=null ? Date.now()+v.discussLeft : null; return v; };
+function broadcast(){
+  if(!G) return;
+  G.players.forEach(p=>{
+    if(p.token===myToken){ N.state=finalize(viewFor(p.token)); }
+    else if(p.conn && p.conn.open){ try{ p.conn.send({t:"state",v:viewFor(p.token)}); }catch(e){} }
+  });
+  render();
+}
+function hostConnection(conn){
+  conn.on("data",m=>hostMsg(conn,m));
+  conn.on("close",()=>{ const p=G&&G.players.find(x=>x.conn===conn); if(p){ p.online=false; p.conn=null; broadcast(); } });
+}
+function hostMsg(conn,m){
+  if(!G||!m) return;
+  if(m.t==="join"){
+    let p=G.players.find(x=>x.token===m.token);
+    if(p){ if(p.conn&&p.conn!==conn){ try{p.conn.close();}catch(e){} } p.conn=conn; p.online=true; }
+    else{
+      if(G.players.length>=12){ try{conn.send({t:"full"});}catch(e){} return; }
+      p={token:String(m.token),name:uniqueName(m.name),conn,online:true,role:null,word:null,round:0,seen:false,vote:null};
+      G.players.push(p);
+    }
+    broadcast(); return;
+  }
+  const p=G.players.find(x=>x.conn===conn); if(!p) return;
+  if(m.t==="seen") p.seen=true;
+  else if(m.t==="vote"){ if(G.phase==="vote" && p.round===G.round && G.players.some(x=>x.token===m.target && x.round===G.round && x.token!==p.token)) p.vote=m.target; }
+  else if(m.t==="leave"){ G.players=G.players.filter(x=>x!==p); }
+  broadcast();
+}
+async function keepAwake(){ try{ if("wakeLock" in navigator) wakeLock=await navigator.wakeLock.request("screen"); }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden && G) keepAwake(); });
+
+function netFail(msg){ N.busy=false; N.err=msg; render(); }
+function createRoom(){
+  const name=cleanName(N.name); if(!name){ netFail("Enter your name first."); return; }
+  if(!window.Peer){ netFail("Online play couldn’t load. Check your internet connection and reload."); return; }
+  ls("imp_name",name); N.busy=true; N.err=""; render();
+  let tries=0;
+  const attempt=()=>{
+    const code=makeCode(), peer=new Peer(PREFIX+code); let opened=false;
+    const to=setTimeout(()=>{ if(!opened){ try{peer.destroy();}catch(e){} netFail("Couldn’t reach the connection service. Check your internet and try again."); } },12000);
+    peer.on("open",()=>{
+      opened=true; clearTimeout(to);
+      N.peer=peer; N.isHost=true; N.code=code; N.busy=false; N.seenRound=-1;
+      G={code,phase:"lobby",round:0,hostToken:myToken,settings:{cat:"mix",imps:1,mins:3},cat:null,order:[],discussEnd:null,
+         players:[{token:myToken,name,conn:null,online:true,role:null,word:null,round:0,seen:false,vote:null}]};
+      peer.on("connection",hostConnection);
+      peer.on("disconnected",()=>{ try{peer.reconnect();}catch(e){} });
+      keepAwake(); S.screen="room"; broadcast();
+    });
+    peer.on("error",e=>{
+      if(opened) return;
+      clearTimeout(to);
+      if(e.type==="unavailable-id" && tries++<6){ try{peer.destroy();}catch(x){} attempt(); }
+      else{ try{peer.destroy();}catch(x){} netFail("Couldn’t create the room. Check your internet and try again."); }
+    });
+  };
+  attempt();
+}
+function joinRoom(){
+  const name=cleanName(N.name), code=N.codeInput.trim().toUpperCase();
+  if(!name){ netFail("Enter your name first."); return; }
+  if(code.length!==4){ netFail("Room codes have 4 letters."); return; }
+  if(!window.Peer){ netFail("Online play couldn’t load. Check your internet connection and reload."); return; }
+  ls("imp_name",name); ls("imp_code",code); N.busy=true; N.err=""; render();
+  let done=false, peer;
+  const fail=msg=>{ if(done) return; done=true; clearTimeout(to); try{peer&&peer.destroy();}catch(e){} netFail(msg); };
+  const to=setTimeout(()=>fail("Couldn’t reach that room. Check the code and make sure the host still has the app open."),15000);
+  peer=new Peer();
+  peer.on("error",e=>{ if(e.type==="peer-unavailable") fail("No room with that code. Check the letters."); else if(!done) fail("Connection problem. Check your internet and try again."); });
+  peer.on("open",()=>{
+    const conn=peer.connect(PREFIX+code,{reliable:true});
+    conn.on("open",()=>{ conn.send({t:"join",token:myToken,name}); });
+    conn.on("data",m=>{
+      if(!m) return;
+      if(m.t==="state"){
+        if(!done){ done=true; clearTimeout(to); N.busy=false; N.peer=peer; N.conn=conn; N.isHost=false; N.code=code; N.seenRound=-1; S.screen="room"; }
+        N.state=finalize(m.v); render();
+      } else if(m.t==="full") fail("That room is full (12 players).");
+      else if(m.t==="closed"){ closeNet("The host closed the room."); }
+      else if(m.t==="kicked"){ closeNet("The host removed you from the room."); }
+    });
+    conn.on("close",()=>{ if(N.conn===conn) closeNet("Lost connection to the host. You can rejoin with the same code."); else fail("Couldn’t connect to the room."); });
+  });
+}
+function closeNet(msg){
+  try{ if(N.conn) N.conn.close(); }catch(e){}
+  try{ if(N.peer) N.peer.destroy(); }catch(e){}
+  try{ if(wakeLock) wakeLock.release(); }catch(e){}
+  N.peer=null; N.conn=null; N.state=null; N.isHost=false; G=null; N.err=msg||""; N.busy=false;
+  go("online-entry");
+}
+function leaveRoom(){
+  if(N.isHost){
+    if(!confirm("Leaving closes the room for everyone. Leave anyway?")) return;
+    G.players.forEach(p=>{ if(p.conn&&p.conn.open){ try{p.conn.send({t:"closed"});}catch(e){} } });
+  } else { try{ N.conn.send({t:"leave"}); }catch(e){} }
+  closeNet("");
+}
+const send = m => { try{ N.conn.send(m); }catch(e){} };
+
+/* ---------- ONLINE: host actions ---------- */
+function hostSet(patch){ Object.assign(G.settings,patch); broadcast(); }
+function hostStart(){
+  const ps=G.players.filter(p=>p.online); if(ps.length<3) return;
+  const cat=pickCat(G.settings.cat), word=pick(cat.words);
+  const want=Math.min(G.settings.imps, ps.length>=5?2:1), imps=new Set();
+  while(imps.size<want) imps.add(ps[rand(ps.length)].token);
+  const round=G.round+1;
+  G.players.forEach(p=>{ p.seen=false; p.vote=null; if(p.online){ p.role=imps.has(p.token)?"imposter":"crew"; p.word=imps.has(p.token)?null:word; p.round=round; } });
+  G.round=round; G.cat={id:cat.id,name:cat.name,emoji:cat.emoji};
+  G.order=shuffle(ps.map(p=>p.token)); G.discussEnd=null; G.phase="reveal"; N.seenRound=-1;
+  broadcast();
+}
+const hostDiscuss=()=>{ G.phase="discuss"; G.discussEnd=Date.now()+G.settings.mins*60000; broadcast(); };
+const hostVote=()=>{ G.phase="vote"; G.discussEnd=null; broadcast(); };
+const hostReveal=()=>{ G.phase="result"; broadcast(); };
+const hostAgain=()=>{ G.phase="lobby"; broadcast(); };
+function hostKick(token){
+  const p=G.players.find(x=>x.token===token); if(!p||token===myToken) return;
+  if(p.conn&&p.conn.open){ try{p.conn.send({t:"kicked"});}catch(e){} }
+  G.players=G.players.filter(x=>x!==p); broadcast();
+}
+function markSeen(round){
+  if(N.seenRound===round) return; N.seenRound=round;
+  if(N.isHost){ const me=G.players.find(p=>p.token===myToken); if(me){ me.seen=true; broadcast(); } }
+  else send({t:"seen"});
+}
+function castVote(target){
+  if(N.isHost){ const me=G.players.find(p=>p.token===myToken); if(me&&G.phase==="vote"&&target!==myToken){ me.vote=target; broadcast(); } }
+  else send({t:"vote",target});
+}
+
+/* ---------- ONLINE: views ---------- */
+function viewOnlineEntry(){
+  const back=()=>go("home");
+  return shell(
+    topbar("Own phones",back),
+    h("div",{class:"card stack"},
+      h("label",{class:"label",for:"yn"},"Your name"),
+      h("input",{type:"text",id:"yn",value:N.name,maxlength:"14",placeholder:"What should friends call you?",autocomplete:"off",oninput:e=>{ N.name=e.target.value; }})),
+    h("button",{class:"btn mint",type:"button",disabled:N.busy,onclick:createRoom},N.busy?"Connecting…":"Create a room"),
+    h("p",{class:"center muted"},"or join friends"),
+    h("div",{class:"card stack"},
+      h("label",{class:"label",for:"rc"},"Room code"),
+      h("input",{type:"text",class:"codein",id:"rc",value:N.codeInput,maxlength:"4",placeholder:"ABCD",autocomplete:"off",autocapitalize:"characters",oninput:e=>{ N.codeInput=e.target.value; }}),
+      h("button",{class:"btn",type:"button",disabled:N.busy,onclick:joinRoom},N.busy?"Connecting…":"Join room")),
+    N.err? h("p",{class:"err"},N.err):null
+  );
+}
+function roomHeader(v){
+  return h("div",{class:"room"},
+    h("div",null, h("span",{class:"muted",style:"font-size:14px;font-weight:700"},"Room code"), h("div",{class:"code"},v.code)),
+    h("button",{class:"btn ghost small",type:"button",onclick:leaveRoom},"Leave"));
+}
+function viewRoom(){
+  const v=N.state;
+  if(!v) return shell(topbar("Room"), h("p",{class:"center muted",style:"padding:40px 0"},"Joining room…"));
+  const isHost=v.hostId===v.you, me=v.me, phase=v.phase;
+  const nameOf=id=>(v.players.find(p=>p.id===id)||{}).name||"Player";
+  const gp=v.players.filter(p=>p.inRound);
+  const card=()=>holdCard({emoji:v.cat.emoji,catName:v.cat.name,role:me.role,word:me.word,onFirst:()=>markSeen(v.round)});
+  const packName=id=>id==="mix"?"Surprise me":id==="tmix"?"Tamil surprise":(catById(id)||{}).name;
+
+  if(phase==="lobby"){
+    const n=v.players.filter(p=>p.online).length;
+    return shell(roomHeader(v),
+      h("div",{class:"note"},"Friends: open this app, tap Own phones, then enter code "+v.code+". "+(isHost?"Keep this screen open. The room closes if you leave.":"")),
+      h("div",null, h("h3",{style:"margin-bottom:10px"},"In the room ("+v.players.length+")"),
+        h("div",{class:"rows"}, v.players.map(p=>
+          h("div",{class:"row"}, h("span",null,h("span",{class:"dot"+(p.online?"":" off")}),p.name+(p.id===v.you?" (you)":"")),
+            h("span",null, p.id===v.hostId? h("span",{class:"badge"},"Host") : (isHost? h("button",{class:"x",type:"button",onclick:()=>hostKick(p.id)},"Remove"):null)))))),
+      isHost? [
+        h("div",null, h("span",{class:"label"},"Word pack"), catGrid(v.settings.cat, id=>hostSet({cat:id}))),
+        h("div",null, h("span",{class:"label"},"Number of imposters"),
+          seg([{v:1,label:"1"},{v:2,label:"2",disabled:n<5}], Math.min(v.settings.imps,n>=5?2:1), x=>hostSet({imps:x}))),
+        h("div",null, h("span",{class:"label"},"Discussion time"),
+          seg([{v:2,label:"2 min"},{v:3,label:"3 min"},{v:5,label:"5 min"}], v.settings.mins, x=>hostSet({mins:x}))),
+        h("button",{class:"btn lav",type:"button",disabled:n<3,onclick:hostStart},n<3?"Need at least 3 players":"Deal the cards")
+      ] : [
+        h("div",{class:"card"}, h("p",null,"Pack: ",h("strong",null,packName(v.settings.cat)))),
+        h("p",{class:"center muted"},"Waiting for "+nameOf(v.hostId)+" to start the round…")
+      ]);
+  }
+
+  if(!me||!me.inRound){
+    return shell(roomHeader(v), h("div",{class:"card center stack"}, h("h3",null,"Round in progress"), h("p",null,"You’ll be dealt in when the host starts the next round.")));
+  }
+
+  if(phase==="reveal"){
+    const seen=gp.filter(p=>p.seen).length;
+    return shell(roomHeader(v),
+      h("p",{class:"center muted"},"Press and hold your card to see your word. Let go to hide it."),
+      card(),
+      h("p",{class:"center muted"},seen+" of "+gp.length+" have looked at their card"),
+      isHost? h("button",{class:"btn mint",type:"button",onclick:hostDiscuss},"Start the discussion") : h("p",{class:"center muted"},"Waiting for the host to start the discussion…"));
+  }
+
+  if(phase==="discuss"){
+    const order=v.order.filter(id=>gp.some(p=>p.id===id));
+    return shell(roomHeader(v),
+      order.length? starterBanner(nameOf(order[0])):null,
+      h("div",{class:"note"},"Category: "+v.cat.emoji+" "+v.cat.name+". Give one clue each, then argue about who’s faking."),
+      v.endLocal? h("div",{class:"clock",id:"clock","data-end":String(v.endLocal)},mmss(v.endLocal-Date.now())):null,
+      h("div",null, h("h3",{style:"margin-bottom:10px"},"Speaking order"), h("ol",{class:"order"}, order.map(id=>h("li",null,nameOf(id))))),
+      h("p",{class:"muted center"},"Need a reminder? Hold your card."),
+      card(),
+      isHost? h("button",{class:"btn rose",type:"button",onclick:hostVote},"Call the vote") : h("p",{class:"center muted"},"The host will call the vote."));
+  }
+
+  if(phase==="vote"){
+    const voted=gp.filter(p=>p.voted).length;
+    return shell(roomHeader(v),
+      h("h2",null,"Who’s the imposter?"),
+      h("div",{class:"rows"}, gp.filter(p=>p.id!==v.you).map(p=>
+        h("button",{class:"votebtn",type:"button","aria-pressed":String(me.vote===p.id),onclick:()=>castVote(p.id)},
+          h("span",null,p.name), me.vote===p.id? h("span",null,"Your vote"):null))),
+      h("p",{class:"center muted"},voted+" of "+gp.length+" have voted. You can change your vote until the reveal."),
+      isHost? h("button",{class:"btn rose",type:"button",onclick:hostReveal},"Reveal the result") : null);
+  }
+
+  if(phase==="result"){
+    const r=v.result;
+    return shell(roomHeader(v),
+      h("div",{class:"result "+(r.caught?"win":"lose")},
+        h("h2",null,r.caught?"Imposter caught!":"The imposter got away"),
+        h("p",null,r.caught?"The crew wins. The imposter still gets one guess at the word.":"The imposter wins this round.")),
+      h("div",{class:"card stack"},
+        h("p",null,(r.imps.length>1?"Imposters: ":"Imposter: "), h("strong",null,r.imps.map(nameOf).join(" and "))),
+        h("p",null,"The word was ", h("strong",null,r.word||"?"), " ("+v.cat.name+")")),
+      h("div",null, h("h3",{style:"margin-bottom:10px"},"Votes"),
+        h("div",{class:"rows"}, r.ranked.map(id=>{ const c=r.tally[id]||0;
+          return h("div",{class:"row"}, h("span",null,nameOf(id)+(r.imps.includes(id)?" 🎭":"")), h("span",{class:"badge"},c+" vote"+(c===1?"":"s"))); }))),
+      isHost? h("button",{class:"btn mint",type:"button",onclick:hostAgain},"Play another round") : h("p",{class:"center muted"},"Waiting for the host to start another round…"));
+  }
+  return shell(roomHeader(v));
+}
+
+/* ---------- Render ---------- */
+function view(){
+  switch(S.screen){
+    case "home": return viewHome();
+    case "local-setup": return viewLocalSetup();
+    case "local-turn": return viewLocalTurn();
+    case "local-discuss": return viewLocalDiscuss();
+    case "local-reveal": return viewLocalReveal();
+    case "online-entry": return viewOnlineEntry();
+    case "room": return viewRoom();
+  }
+  return viewHome();
+}
+function render(){
+  if(S.holding){ S.dirty=true; return; }
+  const keep=document.activeElement && document.activeElement.id;
+  document.getElementById("app").replaceChildren(view());
+  if(S.focusName){ S.focusName=false; const i=document.getElementById("pn"); if(i) i.focus(); }
+  else if(keep==="yn"||keep==="rc"){ const i=document.getElementById(keep); if(i){ i.focus(); const x=i.value; i.value=""; i.value=x; } }
+  startClock();
+}
+function startClock(){
+  if(clockTimer){ clearInterval(clockTimer); clockTimer=null; }
+  const el=document.getElementById("clock"); if(!el) return;
+  const end=Number(el.dataset.end);
+  const tick=()=>{
+    const e=document.getElementById("clock"); if(!e){ clearInterval(clockTimer); clockTimer=null; return; }
+    const left=end-Date.now();
+    e.textContent = left<=0 ? "Time’s up" : mmss(left);
+    if(left<=0){ clearInterval(clockTimer); clockTimer=null; }
+  };
+  tick(); clockTimer=setInterval(tick,500);
+}
+render();
+</script>
+</body>
+</html>
