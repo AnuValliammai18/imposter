@@ -86,10 +86,12 @@ input.codein{text-transform:uppercase;letter-spacing:.35em;text-align:center;fon
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--lav);border-radius:999px;padding:6px 8px 6px 14px;font-weight:700}
 .chip button{background:none;border:0;color:var(--ink);font-size:20px;line-height:1;padding:2px 6px;cursor:pointer}
 
+.quick{display:flex;flex-wrap:wrap;gap:8px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cat{display:flex;align-items:center;gap:8px;text-align:left;font:700 15px/1.2 'Hind',sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:52px;cursor:pointer}
 .cat .e{font-size:22px}
 .cat[aria-pressed=true]{background:var(--lav);border-color:var(--ink);box-shadow:0 3px 0 var(--shadow)}
+.cat[aria-pressed=true]::after{content:"✓";margin-left:auto;font-weight:700}
 
 .seg{display:flex;border:2px solid var(--line);border-radius:14px;overflow:hidden}
 .seg button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--ink);font:700 16px 'Hind',sans-serif;cursor:pointer}
@@ -115,9 +117,13 @@ input.codein{text-transform:uppercase;letter-spacing:.35em;text-align:center;fon
 .starter strong{font:400 24px/1.1 'Rozha One',Georgia,serif;display:block}
 .order{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:o}
 .order li{counter-increment:o;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700}
-.order li::before{content:counter(o);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sky);font-size:15px}
-.order li:first-child{background:var(--butter)}
+.order li::before{content:counter(o);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--sky);font-size:15px}
+.order li .nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.order li .clue{font-weight:700;text-align:right;max-width:55%;overflow-wrap:anywhere}
+.order li .clue.skip{color:var(--muted);font-weight:500;font-style:italic}
+.order li.cur{background:var(--peach);border-color:var(--ink)}
 .clock{font:400 62px/1 'Rozha One',Georgia,serif;text-align:center;font-variant-numeric:tabular-nums}
+.clock.small{font-size:44px}
 
 .room{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .code{font:400 40px/1 'Rozha One',Georgia,serif;letter-spacing:.18em}
@@ -127,8 +133,10 @@ input.codein{text-transform:uppercase;letter-spacing:.35em;text-align:center;fon
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#7CC8A3;margin-right:8px}
 .dot.off{background:#C9C4D6}
 .badge{font:700 13px/1 'Hind',sans-serif;border-radius:999px;padding:5px 10px;background:var(--lav)}
-.votebtn{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:0 16px;min-height:56px;font:700 18px 'Hind',sans-serif;cursor:pointer}
+.votebtn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:8px 16px;min-height:56px;font:700 18px 'Hind',sans-serif;cursor:pointer}
+.votebtn .vc{display:block;font-size:14px;font-weight:500;color:var(--muted)}
 .votebtn[aria-pressed=true]{background:var(--rose);border-color:var(--ink)}
+.votebtn[aria-pressed=true] .vc{color:var(--ink)}
 .result{border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 5px 0 var(--shadow);text-align:center}
 .result.win{background:var(--mint)} .result.lose{background:var(--rose)}
 .result h2{font-size:30px;margin-bottom:6px}
@@ -145,32 +153,43 @@ input.codein{text-transform:uppercase;letter-spacing:.35em;text-align:center;fon
 <script>
 "use strict";
 
-/* ---------- Word packs ---------- */
+/* ---------- Word packs: each entry is "Word|One-word hint for the imposter" ---------- */
 const CATS = [
   /* Across India */
-  {id:"street", group:"india", emoji:"🥟", name:"Street food", words:["Pani puri","Vada pav","Chole bhature","Pav bhaji","Samosa","Jalebi","Momos","Kachori","Bhel puri","Aloo tikki","Dahi puri","Misal pav","Litti chokha","Egg roll","Kulfi","Dabeli","Rasgulla","Gulab jamun","Sev puri","Kathi roll"]},
-  {id:"meals", group:"india", emoji:"🍛", name:"Meals and curries", words:["Hyderabadi biryani","Butter chicken","Paneer tikka","Rajma chawal","Dal makhani","Masala dosa","Idli sambar","Palak paneer","Thali","Poha","Upma","Aloo paratha","Fish curry","Dhokla","Khichdi","Rogan josh","Appam","Chicken tikka","Curd rice","Pongal"]},
-  {id:"cities", group:"india", emoji:"🏙️", name:"Cities and places", words:["Mumbai","Delhi","Jaipur","Goa","Varanasi","Kolkata","Bengaluru","Hyderabad","Chennai","Shimla","Manali","Udaipur","Rishikesh","Amritsar","Kochi","Agra","Darjeeling","Pondicherry","Ladakh","Mysuru"]},
-  {id:"monuments", group:"india", emoji:"🕌", name:"Monuments", words:["Taj Mahal","Red Fort","India Gate","Qutub Minar","Gateway of India","Hawa Mahal","Charminar","Golden Temple","Lotus Temple","Konark Sun Temple","Hampi","Ajanta Caves","Victoria Memorial","Mysore Palace","Meenakshi Temple","Amer Fort","Sanchi Stupa","Khajuraho","Howrah Bridge","Statue of Unity"]},
-  {id:"movies", group:"india", emoji:"🎬", name:"Bollywood films", words:["Sholay","3 Idiots","Lagaan","Dangal","Gully Boy","Andaz Apna Apna","Munna Bhai MBBS","Jab We Met","Chak De India","PK","Queen","Baahubali","RRR","Kuch Kuch Hota Hai","Dil Chahta Hai","Hera Pheri","Om Shanti Om","Swades","Zindagi Na Milegi Dobara","Dilwale Dulhania Le Jayenge"]},
-  {id:"stars", group:"india", emoji:"⭐", name:"Film stars", words:["Shah Rukh Khan","Amitabh Bachchan","Deepika Padukone","Salman Khan","Aamir Khan","Priyanka Chopra","Ranveer Singh","Alia Bhatt","Akshay Kumar","Kareena Kapoor","Hrithik Roshan","Katrina Kaif","Ranbir Kapoor","Madhuri Dixit","Allu Arjun","Anushka Sharma","Ajay Devgn","Kajol","Sridevi","Prabhas"]},
-  {id:"cricket", group:"india", emoji:"🏏", name:"Cricket", words:["Virat Kohli","MS Dhoni","Sachin Tendulkar","Rohit Sharma","Eden Gardens","Wankhede","IPL","Mumbai Indians","Yorker","Googly","Helicopter shot","Third umpire","Super over","Ranji Trophy","Wicketkeeper","Doosra","Net practice","World Cup","Powerplay","Royal Challengers"]},
-  {id:"festivals", group:"india", emoji:"🪔", name:"Festivals", words:["Diwali","Holi","Eid","Navratri","Durga Puja","Ganesh Chaturthi","Raksha Bandhan","Onam","Baisakhi","Lohri","Karva Chauth","Makar Sankranti","Dussehra","Christmas","Ugadi","Bihu","Chhath Puja","Janmashtami","Rath Yatra","Vishu"]},
-  {id:"desi", group:"india", emoji:"🛺", name:"Desi life", words:["Auto rickshaw","Cutting chai","Pressure cooker","Jugaad","Local train","Dabbawala","Kirana store","Sabzi mandi","Mehendi","Baraat","Shaadi card","Sharma ji’s son","Tiffin box","Dupatta","Chappal","Power cut","Rangoli","Aarti","Scooter","Matchmaking aunty"]},
-  {id:"animals", group:"india", emoji:"🐅", name:"Wildlife", words:["Bengal tiger","Indian elephant","Peacock","King cobra","Snow leopard","One-horned rhino","Sloth bear","Langur","Nilgai","Gharial","Asiatic lion","Camel","Mongoose","Parrot","Rhesus monkey","Water buffalo","Hornbill","Red panda","Chital","Blackbuck"]},
+  {id:"street", group:"india", emoji:"🥟", name:"Street food", words:["Pani puri|Tangy","Vada pav|Mumbai","Chole bhature|Fluffy","Pav bhaji|Buttery","Samosa|Triangle","Jalebi|Syrupy","Momos|Steamed","Kachori|Flaky","Bhel puri|Crunchy","Aloo tikki|Patty","Dahi puri|Yogurt","Misal pav|Spicy","Litti chokha|Bihar","Egg roll|Wrapped","Kulfi|Frozen","Dabeli|Kutch","Rasgulla|Spongy","Gulab jamun|Dumpling","Sev puri|Topped","Kathi roll|Kolkata"]},
+  {id:"meals", group:"india", emoji:"🍛", name:"Meals and curries", words:["Hyderabadi biryani|Dum","Butter chicken|Creamy","Paneer tikka|Grilled","Rajma chawal|Comfort","Dal makhani|Slow-cooked","Masala dosa|Crispy","Idli sambar|Breakfast","Palak paneer|Green","Thali|Platter","Poha|Flattened","Upma|Semolina","Aloo paratha|Stuffed","Fish curry|Coastal","Dhokla|Gujarat","Khichdi|Mushy","Rogan josh|Kashmir","Appam|Lacy","Chicken tikka|Skewered","Curd rice|Cooling","Pongal|Peppery"]},
+  {id:"cities", group:"india", emoji:"🏙️", name:"Cities and places", words:["Mumbai|Bollywood","Delhi|Capital","Jaipur|Pink","Goa|Beaches","Varanasi|Ghats","Kolkata|Trams","Bengaluru|Tech","Hyderabad|Pearls","Chennai|Marina","Shimla|Hills","Manali|Snow","Udaipur|Lakes","Rishikesh|Yoga","Amritsar|Golden","Kochi|Backwaters","Agra|Marble","Darjeeling|Tea","Pondicherry|French","Ladakh|Highest","Mysuru|Palace"]},
+  {id:"monuments", group:"india", emoji:"🕌", name:"Monuments", words:["Taj Mahal|Marble","Red Fort|Independence","India Gate|Memorial","Qutub Minar|Tower","Gateway of India|Arch","Hawa Mahal|Windows","Charminar|Hyderabad","Golden Temple|Langar","Lotus Temple|Petals","Konark Sun Temple|Chariot","Hampi|Ruins","Ajanta Caves|Paintings","Victoria Memorial|Queen","Mysore Palace|Lights","Meenakshi Temple|Gopuram","Amer Fort|Elephants","Sanchi Stupa|Buddhist","Khajuraho|Sculptures","Howrah Bridge|Cantilever","Statue of Unity|Tallest"]},
+  {id:"movies", group:"india", emoji:"🎬", name:"Bollywood films", words:["Sholay|Dacoits","3 Idiots|Engineering","Lagaan|Village","Dangal|Wrestling","Gully Boy|Rap","Andaz Apna Apna|Comedy","Munna Bhai MBBS|Hugs","Jab We Met|Train","Chak De India|Hockey","PK|Alien","Queen|Honeymoon","Baahubali|Epic","RRR|Revolutionaries","Kuch Kuch Hota Hai|Campus","Dil Chahta Hai|Friends","Hera Pheri|Chaos","Om Shanti Om|Reincarnation","Swades|Return","Zindagi Na Milegi Dobara|Roadtrip","Dilwale Dulhania Le Jayenge|Mustard"]},
+  {id:"stars", group:"india", emoji:"⭐", name:"Film stars", words:["Shah Rukh Khan|King","Amitabh Bachchan|Baritone","Deepika Padukone|Piku","Salman Khan|Dabangg","Aamir Khan|Perfectionist","Priyanka Chopra|Global","Ranveer Singh|Energetic","Alia Bhatt|Raazi","Akshay Kumar|Khiladi","Kareena Kapoor|Bebo","Hrithik Roshan|Dancer","Katrina Kaif|Tiger","Ranbir Kapoor|Rockstar","Madhuri Dixit|Smile","Allu Arjun|Pushpa","Anushka Sharma|Cricketer’s wife","Ajay Devgn|Singham","Kajol|Eyes","Sridevi|Chandni","Prabhas|Baahubali"]},
+  {id:"cricket", group:"india", emoji:"🏏", name:"Cricket", words:["Virat Kohli|Chase","MS Dhoni|Finisher","Sachin Tendulkar|Century","Rohit Sharma|Opener","Eden Gardens|Kolkata","Wankhede|Mumbai","IPL|Auction","Mumbai Indians|Blue","Yorker|Toes","Googly|Deception","Helicopter shot|Whirl","Third umpire|Replay","Super over|Tiebreak","Ranji Trophy|Domestic","Wicketkeeper|Gloves","Doosra|Offspinner","Net practice|Warm-up","World Cup|Trophy","Powerplay|Overs","Royal Challengers|Red"]},
+  {id:"festivals", group:"india", emoji:"🪔", name:"Festivals", words:["Diwali|Lamps","Holi|Colours","Eid|Crescent","Navratri|Garba","Durga Puja|Pandals","Ganesh Chaturthi|Immersion","Raksha Bandhan|Thread","Onam|Sadhya","Baisakhi|Harvest","Lohri|Bonfire","Karva Chauth|Moon","Makar Sankranti|Kites","Dussehra|Effigies","Christmas|Carols","Ugadi|Neem","Bihu|Assam","Chhath Puja|Sunrise","Janmashtami|Dahi Handi","Rath Yatra|Chariots","Vishu|Kani"]},
+  {id:"desi", group:"india", emoji:"🛺", name:"Desi life", words:["Auto rickshaw|Meter","Cutting chai|Half","Pressure cooker|Whistle","Jugaad|Hack","Local train|Crowded","Dabbawala|Lunch","Kirana store|Neighbourhood","Sabzi mandi|Haggling","Mehendi|Henna","Baraat|Horse","Shaadi card|Invitation","Sharma ji’s son|Comparison","Tiffin box|Steel","Dupatta|Scarf","Chappal|Slipper","Power cut|Candles","Rangoli|Floor","Aarti|Diya","Scooter|Two-wheeler","Matchmaking aunty|Biodata"]},
+  {id:"animals", group:"india", emoji:"🐅", name:"Wildlife", words:["Bengal tiger|Stripes","Indian elephant|Tusks","Peacock|Feathers","King cobra|Hood","Snow leopard|Ghost","One-horned rhino|Kaziranga","Sloth bear|Shaggy","Langur|Tail","Nilgai|Antelope","Gharial|Snout","Asiatic lion|Gir","Camel|Desert","Mongoose|Snakes","Parrot|Talking","Rhesus monkey|Temples","Water buffalo|Mud","Hornbill|Beak","Red panda|Bamboo","Chital|Spotted","Blackbuck|Horns"]},
   /* Tamil special */
-  {id:"tfood", group:"tamil", emoji:"🫓", name:"Tamil food", words:["Idli","Dosa","Sambar","Rasam","Venn pongal","Chettinad chicken","Kothu parotta","Filter coffee","Murukku","Payasam","Medu vada","Kuzhi paniyaram","Curd rice","Lemon rice","Idiyappam","Jigarthanda","Ambur biryani","Adai","Banana chips","Sundal","Sakkarai pongal","Rava kesari","Parotta salna","Mutton chukka"]},
-  {id:"tplaces", group:"tamil", emoji:"🛕", name:"Tamil Nadu places", words:["Marina Beach","Madurai","Ooty","Kodaikanal","Rameswaram","Kanyakumari","Thanjavur","Mahabalipuram","Coimbatore","Trichy","Yercaud","Courtallam","Chidambaram","Kumbakonam","Hogenakkal Falls","Meenakshi Amman Temple","Brihadeeswarar Temple","Vivekananda Rock","Pamban Bridge","Shore Temple","Velankanni","Mudumalai","Yelagiri","Dhanushkodi"]},
-  {id:"tfilms", group:"tamil", emoji:"🎞️", name:"Tamil films", words:["Vikram","Jailer","Kaithi","Master","Asuran","Soorarai Pottru","Vada Chennai","Ponniyin Selvan","Baasha","Enthiran","Anniyan","Mersal","Thuppakki","Sivaji","Vikram Vedha","Super Deluxe","96","Kaakha Kaakha","Nayakan","Thalapathi","Padayappa","Ghilli","Pariyerum Perumal","Jai Bhim","Leo"]},
-  {id:"tstars", group:"tamil", emoji:"🎤", name:"Tamil stars and music", words:["Rajinikanth","Kamal Haasan","Vijay","Ajith Kumar","Suriya","Dhanush","Nayanthara","Trisha","Vijay Sethupathi","Sivakarthikeyan","Simbu","A. R. Rahman","Ilaiyaraaja","Anirudh","Karthi","Jyothika","Sai Pallavi","Yuvan Shankar Raja","Lokesh Kanagaraj","Mani Ratnam"]},
-  {id:"tculture", group:"tamil", emoji:"🌾", name:"Tamil culture", words:["Jallikattu","Kolam","Thai Pongal","Tamil New Year","Karthigai Deepam","Aadi Perukku","Golu","Bharatanatyam","Silambam","Veshti","Kanjeevaram saree","Malli poo","Nadaswaram","Thavil","Kavadi","Thaipusam","Parai drums","Margazhi music season","Kabaddi","Pongal pot","Sugarcane","Oyilattam"]},
-  {id:"tchennai", group:"tamil", emoji:"🚌", name:"Chennai life", words:["MTC bus","Marina sundal","Filter coffee tumbler","Chepauk","T Nagar","Besant Nagar","Elliot’s Beach","Mylapore","Kapaleeshwarar Temple","Chennai Metro","Egmore","Anna Salai","Madras Central","Cooum river","Auto meter","Saravana Stores","Sangeetha season","Chennai Super Kings","Express Avenue","Guindy","Pallikaranai","Vadapalani","Tidel Park","Ranganathan Street"]}
+  {id:"tfood", group:"tamil", emoji:"🫓", name:"Tamil food", words:["Idli|Steamed","Dosa|Crisp","Sambar|Lentils","Rasam|Tamarind","Venn pongal|Ghee","Chettinad chicken|Peppery","Kothu parotta|Chopped","Filter coffee|Decoction","Murukku|Spirals","Payasam|Sweet","Medu vada|Ring","Kuzhi paniyaram|Balls","Curd rice|Tempering","Lemon rice|Zesty","Idiyappam|Strings","Jigarthanda|Madurai","Ambur biryani|Seeraga","Adai|Mixed dal","Banana chips|Crunchy","Sundal|Beach","Sakkarai pongal|Jaggery","Rava kesari|Saffron","Parotta salna|Layers","Mutton chukka|Dry"]},
+  {id:"tplaces", group:"tamil", emoji:"🛕", name:"Tamil Nadu places", words:["Marina Beach|Chennai","Madurai|Jasmine","Ooty|Queen","Kodaikanal|Lake","Rameswaram|Island","Kanyakumari|Sunrise","Thanjavur|Paintings","Mahabalipuram|Carvings","Coimbatore|Textiles","Trichy|Rockfort","Yercaud|Shevaroy","Courtallam|Waterfalls","Chidambaram|Nataraja","Kumbakonam|Temples","Hogenakkal Falls|Coracle","Meenakshi Amman Temple|Goddess","Brihadeeswarar Temple|Chola","Vivekananda Rock|Memorial","Pamban Bridge|Railway","Shore Temple|Waves","Velankanni|Basilica","Mudumalai|Sanctuary","Yelagiri|Hills","Dhanushkodi|Ghost"]},
+  {id:"tfilms", group:"tamil", emoji:"🎞️", name:"Tamil films", words:["Vikram|Agent","Jailer|Retired","Kaithi|Night","Master|Professor","Asuran|Farmer","Soorarai Pottru|Airline","Vada Chennai|Gangster","Ponniyin Selvan|Chola","Baasha|Auto","Enthiran|Robot","Anniyan|Multiple","Mersal|Magic","Thuppakki|Sleeper","Sivaji|Reformer","Vikram Vedha|Vetaal","Super Deluxe|Anthology","96|Reunion","Kaakha Kaakha|Cop","Nayakan|Mumbai","Thalapathi|Friendship","Padayappa|Neelambari","Ghilli|Kabaddi","Pariyerum Perumal|Dog","Jai Bhim|Lawyer","Leo|Zodiac"]},
+  {id:"tstars", group:"tamil", emoji:"🎤", name:"Tamil stars and music", words:["Rajinikanth|Style","Kamal Haasan|Versatile","Vijay|Dancer","Ajith Kumar|Racing","Suriya|Singam","Dhanush|Kolaveri","Nayanthara|Beauty","Trisha|Queen","Vijay Sethupathi|Villain","Sivakarthikeyan|Anchor","Simbu|Singer","A. R. Rahman|Oscars","Ilaiyaraaja|Maestro","Anirudh|Beats","Karthi|Siruthai","Jyothika|Comeback","Sai Pallavi|Natural","Yuvan Shankar Raja|Melody","Lokesh Kanagaraj|Universe","Mani Ratnam|Director"]},
+  {id:"tculture", group:"tamil", emoji:"🌾", name:"Tamil culture", words:["Jallikattu|Bulls","Kolam|Doorstep","Thai Pongal|January","Tamil New Year|April","Karthigai Deepam|Hilltop","Aadi Perukku|River","Golu|Dolls","Bharatanatyam|Mudras","Silambam|Staff","Veshti|Traditional","Kanjeevaram saree|Silk","Malli poo|Fragrant","Nadaswaram|Reed","Thavil|Percussion","Kavadi|Penance","Thaipusam|Murugan","Parai drums|Ancient","Margazhi music season|December","Kabaddi|Raid","Pongal pot|Overflowing","Sugarcane|Juice","Oyilattam|Folk"]},
+  {id:"tchennai", group:"tamil", emoji:"🚌", name:"Chennai life", words:["MTC bus|Route","Marina sundal|Paper cone","Filter coffee tumbler|Davara","Chepauk|Stadium","T Nagar|Shopping","Besant Nagar|Ashtalakshmi","Mylapore|Tank","Kapaleeshwarar Temple|Shiva","Elliot’s Beach|Breeze","Chennai Metro|Underground","Egmore|Museum","Anna Salai|Mount Road","Madras Central|Terminus","Cooum river|Polluted","Auto meter|Extra","Saravana Stores|Bargains","Sangeetha season|Kutcheri","Chennai Super Kings|Yellow","Express Avenue|Mall","Guindy|Industrial","Pallikaranai|Marsh","Vadapalani|Studios","Tidel Park|IT","Ranganathan Street|Chaos"]}
 ];
+CATS.forEach(c=>{ c.items=c.words.map(s=>{ const i=s.indexOf("|"); return {word:s.slice(0,i), hint:s.slice(i+1)}; }); });
 const catById = id => CATS.find(c=>c.id===id);
-function pickCat(sel){
-  if(sel==="mix") return pick(CATS);
-  if(sel==="tmix") return pick(CATS.filter(c=>c.group==="tamil"));
-  return catById(sel);
+const ALL_IDS = CATS.map(c=>c.id);
+const TAMIL_IDS = CATS.filter(c=>c.group==="tamil").map(c=>c.id);
+const INDIA_IDS = CATS.filter(c=>c.group==="india").map(c=>c.id);
+function pickWord(ids){
+  if(!ids||!ids.length) ids=ALL_IDS;
+  const pool=[];
+  ids.forEach(id=>{ const c=catById(id); if(c) c.items.forEach(it=>pool.push({word:it.word,hint:it.hint,cat:c})); });
+  return pick(pool);
+}
+function packSummary(ids){
+  if(ids.length===ALL_IDS.length) return "All packs";
+  if(!ids.length) return "None";
+  if(ids.length<=2) return ids.map(id=>(catById(id)||{}).name).join(" + ");
+  return ids.length+" packs";
 }
 
 /* ---------- Helpers ---------- */
@@ -196,9 +215,9 @@ const cleanName = s => String(s||"").replace(/\s+/g," ").trim().slice(0,14);
 /* ---------- State ---------- */
 const S = {
   screen:"home", holding:false, dirty:false,
-  local:{players:[], cat:"mix", imps:1, game:null, idx:0, seen:false, revealed:false, mins:3, timerEnd:null}
+  local:{players:[], cats:ALL_IDS.slice(), hint:true, imps:1, game:null, idx:0, seen:false, revealed:false, mins:3, timerEnd:null}
 };
-const N = {name:ls("imp_name")||"", codeInput:ls("imp_code")||"", err:"", busy:false, peer:null, conn:null, isHost:false, code:"", state:null, seenRound:-1};
+const N = {name:ls("imp_name")||"", codeInput:ls("imp_code")||"", err:"", busy:false, peer:null, conn:null, isHost:false, code:"", state:null, seenRound:-1, clueDraft:"", clueErr:""};
 const myToken = ls("imp_token") || (()=>{ const t=Math.random().toString(36).slice(2,10)+Date.now().toString(36); ls("imp_token",t); return t; })();
 let G=null;                 // host-only authoritative game state
 let clockTimer=null, wakeLock=null;
@@ -217,11 +236,15 @@ function seg(options, value, onPick){
   return h("div",{class:"seg",role:"group"}, options.map(o=>
     h("button",{type:"button","aria-pressed":String(o.v===value),disabled:o.disabled,onclick:()=>onPick(o.v)},o.label)));
 }
-function catGrid(selected, onPick){
-  const btn = c => h("button",{class:"cat",type:"button","aria-pressed":String(c.id===selected),onclick:()=>onPick(c.id)},
+function packPicker(sel, onChange){
+  const has=id=>sel.includes(id);
+  const toggle=id=>onChange(has(id)? sel.filter(x=>x!==id) : sel.concat(id));
+  const btn=c=>h("button",{class:"cat",type:"button","aria-pressed":String(has(c.id)),onclick:()=>toggle(c.id)},
     h("span",{class:"e"},c.emoji), h("span",null,c.name));
+  const q=(label,ids)=>h("button",{class:"btn ghost small",type:"button",onclick:()=>onChange(ids.slice())},label);
   return h("div",null,
-    h("div",{class:"grid2"}, btn({id:"mix",emoji:"🎲",name:"Surprise me"}), btn({id:"tmix",emoji:"🌴",name:"Tamil surprise"})),
+    h("div",{class:"quick"}, q("All packs",ALL_IDS), q("Tamil only",TAMIL_IDS), q("India only",INDIA_IDS), q("Clear",[])),
+    h("p",{class:"muted",style:"margin:10px 0 0;font-size:15px"},sel.length+" of "+CATS.length+" packs selected. Tap to add or remove."),
     h("span",{class:"sublabel"},"Across India"),
     h("div",{class:"grid2"}, CATS.filter(c=>c.group==="india").map(btn)),
     h("span",{class:"sublabel"},"Tamil special"),
@@ -229,19 +252,23 @@ function catGrid(selected, onPick){
 }
 
 /* Press-and-hold card: shows while the finger is down, hides on release. */
-function holdCard({emoji,catName,role,word,onFirst}){
+function holdCard({pill,role,word,hint,onFirst}){
   const el=h("div",{class:"secret cover",role:"button",tabindex:"0","aria-label":"Press and hold to see your word"});
   let shown=false, timer=null;
-  const pill=()=>h("span",{class:"s-cat"},emoji+" "+catName);
+  const pillEl=()=>pill? h("span",{class:"s-cat"},pill) : null;
   const paint=()=>{
     if(shown){
       el.className="secret "+(role==="imposter"?"imp":"crew");
-      el.replaceChildren(pill(), ...(role==="imposter"
-        ? [h("span",{class:"s-big"},"IMPOSTER"), h("span",{class:"s-note"},"You don’t know the word. Listen, bluff and blend in.")]
-        : [h("span",{class:"s-small"},"The word is"), h("span",{class:"s-word"},word)]));
+      if(role==="imposter"){
+        el.replaceChildren(pillEl(), h("span",{class:"s-big"},"IMPOSTER"),
+          hint? [h("span",{class:"s-small"},"Your hint"), h("span",{class:"s-word"},hint), h("span",{class:"s-note"},"Use it to blend in. Don’t give it away.")]
+              : h("span",{class:"s-note"},"You don’t know the word. Listen, bluff and blend in."));
+      } else {
+        el.replaceChildren(pillEl(), h("span",{class:"s-small"},"The word is"), h("span",{class:"s-word"},word));
+      }
     } else {
       el.className="secret cover";
-      el.replaceChildren(pill(), h("span",{class:"s-big"},"Hold to reveal"), h("span",{class:"s-note"},"Let go to hide it. Make sure nobody is looking."));
+      el.replaceChildren(pillEl(), h("span",{class:"s-big"},"Hold to reveal"), h("span",{class:"s-note"},"Let go to hide it. Make sure nobody is looking."));
     }
   };
   const show=()=>{ if(shown) return; shown=true; S.holding=true; paint(); if(onFirst) onFirst(); };
@@ -257,9 +284,9 @@ function holdCard({emoji,catName,role,word,onFirst}){
 }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden && window._hideCard) window._hideCard(); });
 
-function starterBanner(name){
+function starterBanner(name, label){
   return h("div",{class:"starter"}, h("span",{class:"em"},"👉"),
-    h("div",null, h("span",{class:"muted",style:"font-size:14px;font-weight:700"},"Who starts"), h("strong",null,name+" goes first")));
+    h("div",null, h("span",{class:"muted",style:"font-size:14px;font-weight:700"},label||"Who starts"), h("strong",null,name+" goes first")));
 }
 
 /* ---------- HOME ---------- */
@@ -270,11 +297,11 @@ function viewHome(){
     h("header",{class:"hero"},
       h("h1",null,"Imposter"),
       h("p",{class:"tag"},"Desi Edition"),
-      h("p",{class:"sub"},"Everyone gets the same word except one person. Find the fake before the chai gets cold.")),
+      h("p",{class:"sub"},"Everyone gets the same word except one person, who only gets a hint. Find the fake before the chai gets cold.")),
     h("div",{class:"tiles"},
       tile("rose","📱","Same phone","Pass one phone around the circle. Works without internet.",()=>go("local-setup")),
-      tile("mint","🤝","Own phones","Friends join with a room code and see their word on their own screen.",()=>go("online-entry"))),
-    h("p",{class:"foot"},"3 to 12 players. Words from Indian street food, cities, cinema and cricket, plus Tamil food, places, films and culture.")
+      tile("mint","🤝","Own phones","Friends join with a room code, see their word on their own screen and type clues in turns.",()=>go("online-entry"))),
+    h("p",{class:"foot"},"3 to 12 players. Mix and match packs from Indian street food, cities, cinema and cricket, plus Tamil food, places, films and culture.")
   );
 }
 
@@ -298,29 +325,33 @@ function viewLocalSetup(){
       n? h("div",{class:"chips"}, L.players.map((p,i)=>
           h("span",{class:"chip"},p,h("button",{type:"button","aria-label":"Remove "+p,onclick:()=>{ L.players.splice(i,1); if(L.players.length<5) L.imps=1; render(); }},"×"))))
         : h("p",{class:"muted"},"Add at least 3 players to begin.")),
-    h("div",null, h("span",{class:"label"},"Word pack"), catGrid(L.cat, id=>{ L.cat=id; render(); })),
+    h("div",null, h("span",{class:"label"},"Word packs"), packPicker(L.cats, ids=>{ L.cats=ids; render(); })),
     h("div",null, h("span",{class:"label"},"Number of imposters"),
       seg([{v:1,label:"1"},{v:2,label:"2",disabled:n<5}], L.imps, v=>{ L.imps=v; render(); }),
       n<5? h("p",{class:"muted",style:"margin-top:6px;font-size:15px"},"Two imposters unlock at 5 players."):null),
-    h("button",{class:"btn lav",type:"button",disabled:n<3,onclick:startLocal},"Deal the cards")
+    h("div",null, h("span",{class:"label"},"Hint for the imposter"),
+      seg([{v:true,label:"Hint on"},{v:false,label:"Hint off"}], L.hint, v=>{ L.hint=v; render(); })),
+    h("button",{class:"btn lav",type:"button",disabled:n<3||!L.cats.length,onclick:startLocal},
+      !L.cats.length? "Pick at least one pack" : "Deal the cards")
   );
 }
 function startLocal(){
-  const L=S.local, n=L.players.length; if(n<3) return;
-  const cat=pickCat(L.cat), imps=new Set(); while(imps.size<L.imps) imps.add(rand(n));
-  L.game={cat, word:pick(cat.words), imps:[...imps], order:shuffle([...Array(n).keys()])};
+  const L=S.local, n=L.players.length; if(n<3||!L.cats.length) return;
+  const item=pickWord(L.cats), imps=new Set(); while(imps.size<L.imps) imps.add(rand(n));
+  L.game={item, cat:item.cat, single:L.cats.length===1, imps:[...imps], order:shuffle([...Array(n).keys()])};
   L.idx=0; L.seen=false; L.revealed=false; L.timerEnd=null;
   go("local-turn");
 }
 function viewLocalTurn(){
   const L=S.local, g=L.game, name=L.players[L.idx], isImp=g.imps.includes(L.idx), last=L.idx===L.players.length-1;
+  const showCat=g.single||!isImp;
   const next=h("button",{class:"btn "+(last?"mint":""),id:"nextbtn",type:"button",disabled:!L.seen,
     onclick:()=>{ L.seen=false; L.idx++; if(L.idx>=L.players.length) go("local-discuss"); else go("local-turn"); }},
     last? "Done. Start the discussion" : "Next player");
   return shell(
     topbar("Player "+(L.idx+1)+" of "+L.players.length),
     h("div",null, h("p",{class:"muted"},"This card is for"), h("p",{class:"who"},name)),
-    holdCard({emoji:g.cat.emoji,catName:g.cat.name,role:isImp?"imposter":"crew",word:g.word,
+    holdCard({pill:showCat? g.cat.emoji+" "+g.cat.name : null, role:isImp?"imposter":"crew", word:g.item.word, hint:(isImp&&L.hint)?g.item.hint:null,
       onFirst:()=>{ L.seen=true; const b=document.getElementById("nextbtn"); if(b) b.disabled=false; }}),
     h("p",{class:"muted center"},L.seen?"Seen it? Pass the phone on.":"Press and hold the card. Let go to hide it."),
     next
@@ -331,9 +362,9 @@ function viewLocalDiscuss(){
   return shell(
     topbar("Discussion"),
     starterBanner(L.players[g.order[0]]),
-    h("div",{class:"note"},"Category: "+g.cat.emoji+" "+g.cat.name+". Give one clue each, then argue about who’s faking."),
+    h("div",{class:"note"},(g.single? "Category: "+g.cat.emoji+" "+g.cat.name+". " : "")+"Give one clue each, then argue about who’s faking."),
     h("div",null, h("h3",{style:"margin-bottom:10px"},"Speaking order"),
-      h("ol",{class:"order"}, g.order.map(i=>h("li",null,L.players[i])))),
+      h("ol",{class:"order"}, g.order.map(i=>h("li",null,h("span",{class:"nm"},L.players[i]))))),
     h("div",{class:"card stack"},
       running? h("div",{class:"clock",id:"clock","data-end":String(L.timerEnd)},mmss(L.timerEnd-Date.now()))
              : h("div",{class:"clock"},mmss(L.mins*60000)),
@@ -352,10 +383,11 @@ function viewLocalReveal(){
       : [h("div",{class:"result lose"},
            h("h2",null,g.imps.length>1?"The imposters were":"The imposter was"),
            h("p",{style:"font:400 34px/1.15 'Rozha One',Georgia,serif;margin:6px 0"},g.imps.map(i=>L.players[i]).join(" and ")),
-           h("p",null,"The word was “"+g.word+"” ("+g.cat.name+")")),
+           h("p",null,"The word was “"+g.item.word+"” ("+g.cat.name+")"),
+           L.hint? h("p",{class:"muted",style:"margin-top:4px"},"Imposter’s hint: "+g.item.hint):null),
          h("p",{class:"muted center"},"If the imposter was caught, they still get one guess at the word."),
          h("button",{class:"btn",type:"button",onclick:startLocal},"Play again, same players"),
-         h("button",{class:"btn ghost",type:"button",onclick:()=>go("local-setup")},"Change players or pack"),
+         h("button",{class:"btn ghost",type:"button",onclick:()=>go("local-setup")},"Change players or packs"),
          h("button",{class:"btn ghost",type:"button",onclick:()=>go("home")},"Home")]
   );
 }
@@ -367,6 +399,7 @@ function uniqueName(name){
   while(G.players.some(p=>p.name.toLowerCase()===n.toLowerCase())) n=base.slice(0,11)+" "+(i++);
   return n;
 }
+const pl = token => G.players.find(p=>p.token===token);
 function outcome(gp){
   const imps=gp.filter(p=>p.role==="imposter"), n=imps.length, tally={};
   gp.forEach(p=>{ if(p.vote) tally[p.vote]=(tally[p.vote]||0)+1; });
@@ -377,20 +410,28 @@ function outcome(gp){
   return {imps,tally,ranked,caught};
 }
 function viewFor(token){
-  const me=G.players.find(p=>p.token===token);
+  const me=pl(token);
   const live=G.phase!=="lobby";
   const inRound=p=>live && p.round===G.round;
-  const v={ code:G.code, phase:G.phase, round:G.round, hostId:G.hostToken, you:token, settings:G.settings, cat:G.cat, order:G.order,
-    discussLeft: G.discussEnd? Math.max(0,G.discussEnd-Date.now()) : null,
+  const meIn=!!me && inRound(me);
+  const showCat=!!G.cat && ((meIn && (G.single || me.role!=="imposter")) || G.phase==="result");
+  const v={ code:G.code, phase:G.phase, round:G.round, hostId:G.hostToken, you:token, settings:G.settings,
+    cat: showCat? G.cat : null, order:G.order, clues:G.clues||{},
+    turn: G.phase==="clues" ? {token:G.order[G.turn]||null, idx:G.turn, round:G.cluesRound, done:!!G.roundDone, left:G.turnEnd? Math.max(0,G.turnEnd-Date.now()):null} : null,
     players:G.players.map(p=>({id:p.token,name:p.name,online:p.online,inRound:inRound(p),seen:p.seen,voted:!!p.vote})),
-    me: me? {role:me.role,word:me.word,vote:me.vote,inRound:inRound(me)} : null };
+    me: me? {role:me.role,word:me.word,hint:me.hint,vote:me.vote,inRound:meIn} : null };
   if(G.phase==="result"){
     const gp=G.players.filter(inRound), o=outcome(gp);
-    v.result={imps:o.imps.map(p=>p.token), word:(gp.find(p=>p.role==="crew")||{}).word, caught:o.caught, tally:o.tally, ranked:o.ranked.map(p=>p.token)};
+    v.result={imps:o.imps.map(p=>p.token), word:(gp.find(p=>p.role==="crew")||{}).word, hint:G.hintWord, caught:o.caught, tally:o.tally, ranked:o.ranked.map(p=>p.token)};
   }
   return v;
 }
-const finalize = v => { v.endLocal = v.discussLeft!=null ? Date.now()+v.discussLeft : null; return v; };
+const finalize = v => {
+  const left = v.phase==="clues" && v.turn && !v.turn.done ? v.turn.left : null;
+  v.endLocal = left!=null ? Date.now()+left : null;
+  if(v.phase!=="clues") N.clueDraft="";
+  return v;
+};
 function broadcast(){
   if(!G) return;
   G.players.forEach(p=>{
@@ -410,7 +451,7 @@ function hostMsg(conn,m){
     if(p){ if(p.conn&&p.conn!==conn){ try{p.conn.close();}catch(e){} } p.conn=conn; p.online=true; }
     else{
       if(G.players.length>=12){ try{conn.send({t:"full"});}catch(e){} return; }
-      p={token:String(m.token),name:uniqueName(m.name),conn,online:true,role:null,word:null,round:0,seen:false,vote:null};
+      p={token:String(m.token),name:uniqueName(m.name),conn,online:true,role:null,word:null,hint:null,round:0,seen:false,vote:null};
       G.players.push(p);
     }
     broadcast(); return;
@@ -418,6 +459,11 @@ function hostMsg(conn,m){
   const p=G.players.find(x=>x.conn===conn); if(!p) return;
   if(m.t==="seen") p.seen=true;
   else if(m.t==="vote"){ if(G.phase==="vote" && p.round===G.round && G.players.some(x=>x.token===m.target && x.round===G.round && x.token!==p.token)) p.vote=m.target; }
+  else if(m.t==="clue"){
+    const r=hostClue(p.token,m.text);
+    if(!r.ok){ try{conn.send({t:"clueResult",ok:false,msg:r.msg,text:m.text});}catch(e){} }
+    return; // hostClue already broadcasts on success
+  }
   else if(m.t==="leave"){ G.players=G.players.filter(x=>x!==p); }
   broadcast();
 }
@@ -435,9 +481,10 @@ function createRoom(){
     const to=setTimeout(()=>{ if(!opened){ try{peer.destroy();}catch(e){} netFail("Couldn’t reach the connection service. Check your internet and try again."); } },12000);
     peer.on("open",()=>{
       opened=true; clearTimeout(to);
-      N.peer=peer; N.isHost=true; N.code=code; N.busy=false; N.seenRound=-1;
-      G={code,phase:"lobby",round:0,hostToken:myToken,settings:{cat:"mix",imps:1,mins:3},cat:null,order:[],discussEnd:null,
-         players:[{token:myToken,name,conn:null,online:true,role:null,word:null,round:0,seen:false,vote:null}]};
+      N.peer=peer; N.isHost=true; N.code=code; N.busy=false; N.seenRound=-1; N.clueDraft=""; N.clueErr="";
+      G={code,phase:"lobby",round:0,hostToken:myToken,settings:{cats:ALL_IDS.slice(),imps:1,secs:30,hint:true},cat:null,single:false,hintWord:null,order:[],
+         clues:{},turn:0,turnId:0,turnTimer:null,turnEnd:null,roundDone:false,cluesRound:1,
+         players:[{token:myToken,name,conn:null,online:true,role:null,word:null,hint:null,round:0,seen:false,vote:null}]};
       peer.on("connection",hostConnection);
       peer.on("disconnected",()=>{ try{peer.reconnect();}catch(e){} });
       keepAwake(); S.screen="room"; broadcast();
@@ -468,8 +515,10 @@ function joinRoom(){
     conn.on("data",m=>{
       if(!m) return;
       if(m.t==="state"){
-        if(!done){ done=true; clearTimeout(to); N.busy=false; N.peer=peer; N.conn=conn; N.isHost=false; N.code=code; N.seenRound=-1; S.screen="room"; }
+        if(!done){ done=true; clearTimeout(to); N.busy=false; N.peer=peer; N.conn=conn; N.isHost=false; N.code=code; N.seenRound=-1; N.clueDraft=""; N.clueErr=""; S.screen="room"; }
         N.state=finalize(m.v); render();
+      } else if(m.t==="clueResult"){
+        if(!m.ok){ N.clueErr=m.msg; N.clueDraft=m.text||""; render(); }
       } else if(m.t==="full") fail("That room is full (12 players).");
       else if(m.t==="closed"){ closeNet("The host closed the room."); }
       else if(m.t==="kicked"){ closeNet("The host removed you from the room."); }
@@ -478,10 +527,11 @@ function joinRoom(){
   });
 }
 function closeNet(msg){
+  try{ if(G) clearTimeout(G.turnTimer); }catch(e){}
   try{ if(N.conn) N.conn.close(); }catch(e){}
   try{ if(N.peer) N.peer.destroy(); }catch(e){}
   try{ if(wakeLock) wakeLock.release(); }catch(e){}
-  N.peer=null; N.conn=null; N.state=null; N.isHost=false; G=null; N.err=msg||""; N.busy=false;
+  N.peer=null; N.conn=null; N.state=null; N.isHost=false; G=null; N.err=msg||""; N.busy=false; N.clueDraft=""; N.clueErr="";
   go("online-entry");
 }
 function leaveRoom(){
@@ -496,33 +546,80 @@ const send = m => { try{ N.conn.send(m); }catch(e){} };
 /* ---------- ONLINE: host actions ---------- */
 function hostSet(patch){ Object.assign(G.settings,patch); broadcast(); }
 function hostStart(){
-  const ps=G.players.filter(p=>p.online); if(ps.length<3) return;
-  const cat=pickCat(G.settings.cat), word=pick(cat.words);
+  const ps=G.players.filter(p=>p.online); if(ps.length<3||!G.settings.cats.length) return;
+  clearTimeout(G.turnTimer);
+  const it=pickWord(G.settings.cats);
   const want=Math.min(G.settings.imps, ps.length>=5?2:1), imps=new Set();
   while(imps.size<want) imps.add(ps[rand(ps.length)].token);
   const round=G.round+1;
-  G.players.forEach(p=>{ p.seen=false; p.vote=null; if(p.online){ p.role=imps.has(p.token)?"imposter":"crew"; p.word=imps.has(p.token)?null:word; p.round=round; } });
-  G.round=round; G.cat={id:cat.id,name:cat.name,emoji:cat.emoji};
-  G.order=shuffle(ps.map(p=>p.token)); G.discussEnd=null; G.phase="reveal"; N.seenRound=-1;
+  G.players.forEach(p=>{
+    p.seen=false; p.vote=null;
+    if(p.online){ const isImp=imps.has(p.token);
+      p.role=isImp?"imposter":"crew"; p.word=isImp?null:it.word; p.hint=(isImp&&G.settings.hint)?it.hint:null; p.round=round; }
+  });
+  G.round=round; G.cat={id:it.cat.id,name:it.cat.name,emoji:it.cat.emoji}; G.single=G.settings.cats.length===1; G.hintWord=it.hint;
+  G.order=shuffle(ps.map(p=>p.token));
+  G.clues={}; G.turn=0; G.turnEnd=null; G.roundDone=false; G.cluesRound=1;
+  G.phase="reveal"; N.seenRound=-1; N.clueDraft=""; N.clueErr="";
   broadcast();
 }
-const hostDiscuss=()=>{ G.phase="discuss"; G.discussEnd=Date.now()+G.settings.mins*60000; broadcast(); };
-const hostVote=()=>{ G.phase="vote"; G.discussEnd=null; broadcast(); };
+/* Clue rounds */
+function recordClue(token,text){ (G.clues[token]=G.clues[token]||[]).push(text); }
+function beginTurn(){
+  clearTimeout(G.turnTimer);
+  while(G.turn<G.order.length){
+    const p=pl(G.order[G.turn]);
+    if(p && p.online) break;
+    recordClue(G.order[G.turn],""); G.turn++;
+  }
+  if(G.turn>=G.order.length){ G.turnEnd=null; G.roundDone=true; broadcast(); return; }
+  G.roundDone=false;
+  const id=++G.turnId, ms=G.settings.secs*1000;
+  G.turnEnd=Date.now()+ms;
+  G.turnTimer=setTimeout(()=>{
+    if(G && G.turnId===id && G.phase==="clues" && !G.roundDone){ recordClue(G.order[G.turn],""); G.turn++; beginTurn(); }
+  }, ms+400);
+  broadcast();
+}
+function hostStartClues(){ G.phase="clues"; G.cluesRound=1; G.clues={}; G.turn=0; G.roundDone=false; N.clueDraft=""; N.clueErr=""; beginTurn(); }
+function hostMoreClues(){ if(G.cluesRound>=2) return; G.cluesRound=2; G.turn=0; G.roundDone=false; beginTurn(); }
+function hostSkip(){ if(G.phase!=="clues"||G.roundDone) return; recordClue(G.order[G.turn],""); G.turn++; beginTurn(); }
+function hostClue(token,raw){
+  if(!G || G.phase!=="clues" || G.roundDone || G.order[G.turn]!==token) return {ok:false,msg:"It isn’t your turn."};
+  const t=String(raw||"").trim();
+  if(!t) return {ok:false,msg:"Type one word."};
+  if(/\s/.test(t)) return {ok:false,msg:"One word only."};
+  const c=t.slice(0,20), p=pl(token);
+  if(p && p.word && c.length>=3 && p.word.toLowerCase().includes(c.toLowerCase())) return {ok:false,msg:"That’s too close to the secret word."};
+  recordClue(token,c); clearTimeout(G.turnTimer); G.turn++; beginTurn();
+  return {ok:true};
+}
+function hostVote(){ clearTimeout(G.turnTimer); G.phase="vote"; G.turnEnd=null; broadcast(); }
 const hostReveal=()=>{ G.phase="result"; broadcast(); };
-const hostAgain=()=>{ G.phase="lobby"; broadcast(); };
+const hostAgain=()=>{ clearTimeout(G.turnTimer); G.phase="lobby"; broadcast(); };
 function hostKick(token){
-  const p=G.players.find(x=>x.token===token); if(!p||token===myToken) return;
+  const p=pl(token); if(!p||token===myToken) return;
   if(p.conn&&p.conn.open){ try{p.conn.send({t:"kicked"});}catch(e){} }
   G.players=G.players.filter(x=>x!==p); broadcast();
 }
 function markSeen(round){
   if(N.seenRound===round) return; N.seenRound=round;
-  if(N.isHost){ const me=G.players.find(p=>p.token===myToken); if(me){ me.seen=true; broadcast(); } }
+  if(N.isHost){ const me=pl(myToken); if(me){ me.seen=true; broadcast(); } }
   else send({t:"seen"});
 }
 function castVote(target){
-  if(N.isHost){ const me=G.players.find(p=>p.token===myToken); if(me&&G.phase==="vote"&&target!==myToken){ me.vote=target; broadcast(); } }
+  if(N.isHost){ const me=pl(myToken); if(me&&G.phase==="vote"&&target!==myToken){ me.vote=target; broadcast(); } }
   else send({t:"vote",target});
+}
+function sendClue(){
+  const t=N.clueDraft.trim();
+  if(!t){ N.clueErr="Type one word."; render(); return; }
+  if(/\s/.test(t)){ N.clueErr="One word only."; render(); return; }
+  N.clueErr="";
+  if(N.isHost){
+    const r=hostClue(myToken,t);
+    if(!r.ok){ N.clueErr=r.msg; render(); } else { N.clueDraft=""; }
+  } else { send({t:"clue",text:t}); N.clueDraft=""; render(); }
 }
 
 /* ---------- ONLINE: views ---------- */
@@ -553,11 +650,11 @@ function viewRoom(){
   const isHost=v.hostId===v.you, me=v.me, phase=v.phase;
   const nameOf=id=>(v.players.find(p=>p.id===id)||{}).name||"Player";
   const gp=v.players.filter(p=>p.inRound);
-  const card=()=>holdCard({emoji:v.cat.emoji,catName:v.cat.name,role:me.role,word:me.word,onFirst:()=>markSeen(v.round)});
-  const packName=id=>id==="mix"?"Surprise me":id==="tmix"?"Tamil surprise":(catById(id)||{}).name;
+  const clueText=id=>(v.clues[id]||[]).map(c=>c||"skipped").join(" · ");
+  const card=()=>holdCard({pill:v.cat? v.cat.emoji+" "+v.cat.name : null, role:me.role, word:me.word, hint:me.hint, onFirst:()=>markSeen(v.round)});
 
   if(phase==="lobby"){
-    const n=v.players.filter(p=>p.online).length;
+    const n=v.players.filter(p=>p.online).length, st=v.settings;
     return shell(roomHeader(v),
       h("div",{class:"note"},"Friends: open this app, tap Own phones, then enter code "+v.code+". "+(isHost?"Keep this screen open. The room closes if you leave.":"")),
       h("div",null, h("h3",{style:"margin-bottom:10px"},"In the room ("+v.players.length+")"),
@@ -565,14 +662,20 @@ function viewRoom(){
           h("div",{class:"row"}, h("span",null,h("span",{class:"dot"+(p.online?"":" off")}),p.name+(p.id===v.you?" (you)":"")),
             h("span",null, p.id===v.hostId? h("span",{class:"badge"},"Host") : (isHost? h("button",{class:"x",type:"button",onclick:()=>hostKick(p.id)},"Remove"):null)))))),
       isHost? [
-        h("div",null, h("span",{class:"label"},"Word pack"), catGrid(v.settings.cat, id=>hostSet({cat:id}))),
+        h("div",null, h("span",{class:"label"},"Word packs"), packPicker(st.cats, ids=>hostSet({cats:ids}))),
         h("div",null, h("span",{class:"label"},"Number of imposters"),
-          seg([{v:1,label:"1"},{v:2,label:"2",disabled:n<5}], Math.min(v.settings.imps,n>=5?2:1), x=>hostSet({imps:x}))),
-        h("div",null, h("span",{class:"label"},"Discussion time"),
-          seg([{v:2,label:"2 min"},{v:3,label:"3 min"},{v:5,label:"5 min"}], v.settings.mins, x=>hostSet({mins:x}))),
-        h("button",{class:"btn lav",type:"button",disabled:n<3,onclick:hostStart},n<3?"Need at least 3 players":"Deal the cards")
+          seg([{v:1,label:"1"},{v:2,label:"2",disabled:n<5}], Math.min(st.imps,n>=5?2:1), x=>hostSet({imps:x}))),
+        h("div",null, h("span",{class:"label"},"Hint for the imposter"),
+          seg([{v:true,label:"Hint on"},{v:false,label:"Hint off"}], st.hint, x=>hostSet({hint:x}))),
+        h("div",null, h("span",{class:"label"},"Time for each clue"),
+          seg([{v:20,label:"20s"},{v:30,label:"30s"},{v:45,label:"45s"},{v:60,label:"60s"}], st.secs, x=>hostSet({secs:x}))),
+        h("button",{class:"btn lav",type:"button",disabled:n<3||!st.cats.length,onclick:hostStart},
+          !st.cats.length? "Pick at least one pack" : n<3? "Need at least 3 players" : "Deal the cards")
       ] : [
-        h("div",{class:"card"}, h("p",null,"Pack: ",h("strong",null,packName(v.settings.cat)))),
+        h("div",{class:"card stack"},
+          h("p",null,"Packs: ",h("strong",null,packSummary(st.cats))),
+          h("p",null,"Imposter hint: ",h("strong",null,st.hint?"On":"Off")),
+          h("p",null,"Time per clue: ",h("strong",null,st.secs+" seconds"))),
         h("p",{class:"center muted"},"Waiting for "+nameOf(v.hostId)+" to start the round…")
       ]);
   }
@@ -582,24 +685,44 @@ function viewRoom(){
   }
 
   if(phase==="reveal"){
-    const seen=gp.filter(p=>p.seen).length;
+    const seen=gp.filter(p=>p.seen).length, first=v.order.find(id=>gp.some(p=>p.id===id));
     return shell(roomHeader(v),
+      first? starterBanner(nameOf(first),"Clues start with") : null,
       h("p",{class:"center muted"},"Press and hold your card to see your word. Let go to hide it."),
       card(),
       h("p",{class:"center muted"},seen+" of "+gp.length+" have looked at their card"),
-      isHost? h("button",{class:"btn mint",type:"button",onclick:hostDiscuss},"Start the discussion") : h("p",{class:"center muted"},"Waiting for the host to start the discussion…"));
+      isHost? h("button",{class:"btn mint",type:"button",onclick:hostStartClues},"Start the clues") : h("p",{class:"center muted"},"Waiting for the host to start the clues…"));
   }
 
-  if(phase==="discuss"){
-    const order=v.order.filter(id=>gp.some(p=>p.id===id));
+  if(phase==="clues"){
+    const t=v.turn, order=v.order.filter(id=>gp.some(p=>p.id===id));
+    const mine=!t.done && t.token===v.you;
     return shell(roomHeader(v),
-      order.length? starterBanner(nameOf(order[0])):null,
-      h("div",{class:"note"},"Category: "+v.cat.emoji+" "+v.cat.name+". Give one clue each, then argue about who’s faking."),
-      v.endLocal? h("div",{class:"clock",id:"clock","data-end":String(v.endLocal)},mmss(v.endLocal-Date.now())):null,
-      h("div",null, h("h3",{style:"margin-bottom:10px"},"Speaking order"), h("ol",{class:"order"}, order.map(id=>h("li",null,nameOf(id))))),
+      h("div",{class:"card stack"},
+        h("h3",null, t.done? "Clue round "+t.round+" is done" : (mine? "Your turn" : nameOf(t.token)+"’s turn")),
+        h("p",{class:"muted"}, t.done
+          ? "Talk it over out loud. Who gave a clue that doesn’t quite fit?"
+          : (mine? "Give one word that hints at the secret word without saying it." : "Wait for the clue to appear.")),
+        !t.done && v.endLocal? h("div",{class:"clock small",id:"clock","data-end":String(v.endLocal)},mmss(v.endLocal-Date.now())) : null),
+      mine? h("div",{class:"card stack"},
+        h("label",{class:"label",for:"clue"},"Your clue"),
+        h("div",{class:"field"},
+          h("input",{type:"text",id:"clue",value:N.clueDraft,maxlength:"20",placeholder:"One word",autocomplete:"off",autocapitalize:"off","aria-label":"Your one-word clue",
+            oninput:e=>{ N.clueDraft=e.target.value; },
+            onkeydown:e=>{ if(e.key==="Enter"){ e.preventDefault(); sendClue(); } }}),
+          h("button",{class:"btn small",type:"button",onclick:sendClue},"Send")),
+        N.clueErr? h("p",{class:"err"},N.clueErr):null) : null,
+      h("ol",{class:"order"}, order.map(id=>
+        h("li",{class:(!t.done&&id===t.token)?"cur":""},
+          h("span",{class:"nm"},nameOf(id)+(id===v.you?" (you)":"")),
+          (v.clues[id]&&v.clues[id].length)? h("span",{class:"clue"+(v.clues[id].every(c=>!c)?" skip":"")},clueText(id)) : null))),
       h("p",{class:"muted center"},"Need a reminder? Hold your card."),
       card(),
-      isHost? h("button",{class:"btn rose",type:"button",onclick:hostVote},"Call the vote") : h("p",{class:"center muted"},"The host will call the vote."));
+      isHost? [
+        !t.done? h("button",{class:"btn ghost",type:"button",onclick:hostSkip},"Skip "+nameOf(t.token)) : null,
+        t.done && t.round<2? h("button",{class:"btn sky",type:"button",onclick:hostMoreClues},"One more clue round") : null,
+        t.done? h("button",{class:"btn rose",type:"button",onclick:hostVote},"Call the vote") : h("button",{class:"btn rose",type:"button",onclick:hostVote},"Skip ahead to the vote")
+      ] : (t.done? h("p",{class:"center muted"},"Waiting for the host…") : null));
   }
 
   if(phase==="vote"){
@@ -608,7 +731,8 @@ function viewRoom(){
       h("h2",null,"Who’s the imposter?"),
       h("div",{class:"rows"}, gp.filter(p=>p.id!==v.you).map(p=>
         h("button",{class:"votebtn",type:"button","aria-pressed":String(me.vote===p.id),onclick:()=>castVote(p.id)},
-          h("span",null,p.name), me.vote===p.id? h("span",null,"Your vote"):null))),
+          h("span",null, p.name, clueText(p.id)? h("span",{class:"vc"},"Clues: "+clueText(p.id)) : null),
+          me.vote===p.id? h("span",null,"Your vote"):null))),
       h("p",{class:"center muted"},voted+" of "+gp.length+" have voted. You can change your vote until the reveal."),
       isHost? h("button",{class:"btn rose",type:"button",onclick:hostReveal},"Reveal the result") : null);
   }
@@ -621,7 +745,8 @@ function viewRoom(){
         h("p",null,r.caught?"The crew wins. The imposter still gets one guess at the word.":"The imposter wins this round.")),
       h("div",{class:"card stack"},
         h("p",null,(r.imps.length>1?"Imposters: ":"Imposter: "), h("strong",null,r.imps.map(nameOf).join(" and "))),
-        h("p",null,"The word was ", h("strong",null,r.word||"?"), " ("+v.cat.name+")")),
+        h("p",null,"The word was ", h("strong",null,r.word||"?"), v.cat? " ("+v.cat.name+")":""),
+        v.settings.hint && r.hint? h("p",{class:"muted"},"Imposter’s hint: "+r.hint) : null),
       h("div",null, h("h3",{style:"margin-bottom:10px"},"Votes"),
         h("div",{class:"rows"}, r.ranked.map(id=>{ const c=r.tally[id]||0;
           return h("div",{class:"row"}, h("span",null,nameOf(id)+(r.imps.includes(id)?" 🎭":"")), h("span",{class:"badge"},c+" vote"+(c===1?"":"s"))); }))),
@@ -648,7 +773,7 @@ function render(){
   const keep=document.activeElement && document.activeElement.id;
   document.getElementById("app").replaceChildren(view());
   if(S.focusName){ S.focusName=false; const i=document.getElementById("pn"); if(i) i.focus(); }
-  else if(keep==="yn"||keep==="rc"){ const i=document.getElementById(keep); if(i){ i.focus(); const x=i.value; i.value=""; i.value=x; } }
+  else if(keep==="yn"||keep==="rc"||keep==="clue"){ const i=document.getElementById(keep); if(i){ i.focus(); const x=i.value; i.value=""; i.value=x; } }
   startClock();
 }
 function startClock(){
