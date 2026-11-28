@@ -227,9 +227,9 @@ function go(screen){ S.screen=screen; render(); window.scrollTo(0,0); }
 
 /* ---------- Shared UI ---------- */
 const shell = (...kids) => h("div",{class:"screen"}, ...kids);
-function topbar(title, back){
+function topbar(title, back, label){
   return h("div",{class:"topbar"},
-    back? h("button",{class:"back","aria-label":"Go back",onclick:back},"‹ Back") : h("span"),
+    back? h("button",{class:"back","aria-label":label||"Go back",onclick:back},"‹ "+(label||"Back")) : h("span"),
     h("span",{class:"tb-title"},title), h("span"));
 }
 function seg(options, value, onPick){
@@ -256,19 +256,20 @@ function holdCard({pill,role,word,hint,onFirst}){
   const el=h("div",{class:"secret cover",role:"button",tabindex:"0","aria-label":"Press and hold to see your word"});
   let shown=false, timer=null;
   const pillEl=()=>pill? h("span",{class:"s-cat"},pill) : null;
+  const set=(...kids)=>el.replaceChildren(...kids.flat().filter(Boolean));
   const paint=()=>{
     if(shown){
       el.className="secret "+(role==="imposter"?"imp":"crew");
       if(role==="imposter"){
-        el.replaceChildren(pillEl(), h("span",{class:"s-big"},"IMPOSTER"),
+        set(pillEl(), h("span",{class:"s-big"},"IMPOSTER"),
           hint? [h("span",{class:"s-small"},"Your hint"), h("span",{class:"s-word"},hint), h("span",{class:"s-note"},"Use it to blend in. Don’t give it away.")]
               : h("span",{class:"s-note"},"You don’t know the word. Listen, bluff and blend in."));
       } else {
-        el.replaceChildren(pillEl(), h("span",{class:"s-small"},"The word is"), h("span",{class:"s-word"},word));
+        set(pillEl(), h("span",{class:"s-small"},"The word is"), h("span",{class:"s-word"},word));
       }
     } else {
       el.className="secret cover";
-      el.replaceChildren(pillEl(), h("span",{class:"s-big"},"Hold to reveal"), h("span",{class:"s-note"},"Let go to hide it. Make sure nobody is looking."));
+      set(pillEl(), h("span",{class:"s-big"},"Hold to reveal"), h("span",{class:"s-note"},"Let go to hide it. Make sure nobody is looking."));
     }
   };
   const show=()=>{ if(shown) return; shown=true; S.holding=true; paint(); if(onFirst) onFirst(); };
@@ -335,6 +336,12 @@ function viewLocalSetup(){
       !L.cats.length? "Pick at least one pack" : "Deal the cards")
   );
 }
+function quitLocal(ask){
+  const L=S.local;
+  if(ask && !confirm("End this game and go back to setup?")) return;
+  L.timerEnd=null; L.game=null; L.idx=0; L.seen=false; L.revealed=false;
+  go("local-setup");
+}
 function startLocal(){
   const L=S.local, n=L.players.length; if(n<3||!L.cats.length) return;
   const item=pickWord(L.cats), imps=new Set(); while(imps.size<L.imps) imps.add(rand(n));
@@ -349,7 +356,7 @@ function viewLocalTurn(){
     onclick:()=>{ L.seen=false; L.idx++; if(L.idx>=L.players.length) go("local-discuss"); else go("local-turn"); }},
     last? "Done. Start the discussion" : "Next player");
   return shell(
-    topbar("Player "+(L.idx+1)+" of "+L.players.length),
+    topbar("Player "+(L.idx+1)+" of "+L.players.length,()=>quitLocal(true),"Quit"),
     h("div",null, h("p",{class:"muted"},"This card is for"), h("p",{class:"who"},name)),
     holdCard({pill:showCat? g.cat.emoji+" "+g.cat.name : null, role:isImp?"imposter":"crew", word:g.item.word, hint:(isImp&&L.hint)?g.item.hint:null,
       onFirst:()=>{ L.seen=true; const b=document.getElementById("nextbtn"); if(b) b.disabled=false; }}),
@@ -360,7 +367,7 @@ function viewLocalTurn(){
 function viewLocalDiscuss(){
   const L=S.local, g=L.game, running=!!L.timerEnd;
   return shell(
-    topbar("Discussion"),
+    topbar("Discussion",()=>quitLocal(true),"Quit"),
     starterBanner(L.players[g.order[0]]),
     h("div",{class:"note"},(g.single? "Category: "+g.cat.emoji+" "+g.cat.name+". " : "")+"Give one clue each, then argue about who’s faking."),
     h("div",null, h("h3",{style:"margin-bottom:10px"},"Speaking order"),
@@ -376,7 +383,7 @@ function viewLocalDiscuss(){
 function viewLocalReveal(){
   const L=S.local, g=L.game;
   return shell(
-    topbar("Reveal"),
+    topbar("Reveal",()=>quitLocal(false),"Setup"),
     !L.revealed
       ? [h("div",{class:"card center stack"}, h("h2",null,"Time to vote"), h("p",null,"Count down from three and everyone points at who they think is the imposter. The person with the most fingers on them is out.")),
          h("button",{class:"btn rose",type:"button",onclick:()=>{ L.revealed=true; render(); }},"Reveal the imposter")]
