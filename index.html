@@ -107,6 +107,7 @@ input.codein{text-transform:uppercase;letter-spacing:.35em;text-align:center;fon
 .secret .s-big{font:400 42px/1.05 'Rozha One',Georgia,serif}
 .secret .s-word{font:400 40px/1.1 'Rozha One',Georgia,serif;overflow-wrap:anywhere}
 .secret .s-small{font-weight:700}
+.secret .s-mean{font-size:17px;font-weight:600;max-width:28ch;background:var(--card);border-radius:12px;padding:6px 12px}
 .secret .s-note{font-size:16px;max-width:26ch}
 .secret.cover{background:repeating-linear-gradient(45deg,var(--peach) 0 16px,var(--butter) 16px 32px)}
 .secret.crew{background:var(--mint)}
@@ -174,6 +175,62 @@ const CATS = [
   {id:"tculture", group:"tamil", emoji:"🌾", name:"Tamil culture", words:["Jallikattu|Bulls","Kolam|Doorstep","Thai Pongal|January","Tamil New Year|April","Karthigai Deepam|Hilltop","Aadi Perukku|River","Golu|Dolls","Bharatanatyam|Mudras","Silambam|Staff","Veshti|Traditional","Kanjeevaram saree|Silk","Malli poo|Fragrant","Nadaswaram|Reed","Thavil|Percussion","Kavadi|Penance","Thaipusam|Murugan","Parai drums|Ancient","Margazhi music season|December","Kabaddi|Raid","Pongal pot|Overflowing","Sugarcane|Juice","Oyilattam|Folk"]},
   {id:"tchennai", group:"tamil", emoji:"🚌", name:"Chennai life", words:["MTC bus|Route","Marina sundal|Paper cone","Filter coffee tumbler|Davara","Chepauk|Stadium","T Nagar|Shopping","Besant Nagar|Ashtalakshmi","Mylapore|Tank","Kapaleeshwarar Temple|Shiva","Elliot’s Beach|Breeze","Chennai Metro|Underground","Egmore|Museum","Anna Salai|Mount Road","Madras Central|Terminus","Cooum river|Polluted","Auto meter|Extra","Saravana Stores|Bargains","Sangeetha season|Kutcheri","Chennai Super Kings|Yellow","Express Avenue|Mall","Guindy|Industrial","Pallikaranai|Marsh","Vadapalani|Studios","Tidel Park|IT","Ranganathan Street|Chaos"]}
 ];
+
+/* Plain-English meanings shown with a hint when the hint word is hard or uncommon */
+const HINT_MEANINGS = {
+  "Semolina":"Coarse flour made from wheat",
+  "Platter":"A large flat dish for serving food",
+  "Backwaters":"Calm, shallow waters near the coast",
+  "Marina":"A harbour for small boats",
+  "Cantilever":"A beam fixed at only one end",
+  "Dacoits":"Armed robbers who work in gangs",
+  "Reincarnation":"Being born again in a new body",
+  "Revolutionaries":"People who fight to change a system",
+  "Baritone":"A deep male singing voice",
+  "Perfectionist":"Someone who wants everything flawless",
+  "Deception":"Tricking someone into believing something false",
+  "Offspinner":"A slow bowler who spins the ball",
+  "Tiebreak":"A decider when the scores are level",
+  "Finisher":"A batter who wins the match late on",
+  "Immersion":"Dipping something completely into water",
+  "Effigies":"Life-size models of a person",
+  "Crescent":"A thin curved moon shape",
+  "Carols":"Joyful seasonal songs",
+  "Haggling":"Bargaining over the price",
+  "Snout":"An animal’s long nose and mouth",
+  "Antelope":"A fast, graceful deer-like animal",
+  "Tamarind":"A sour brown fruit used in cooking",
+  "Decoction":"A strong liquid made by boiling",
+  "Tempering":"Frying spices in hot oil",
+  "Textiles":"Woven cloth and fabrics",
+  "Coracle":"A small round boat",
+  "Basilica":"A large, important church",
+  "Sanctuary":"A protected place for wildlife",
+  "Reformer":"Someone who improves society",
+  "Anthology":"A collection of separate stories",
+  "Zodiac":"The twelve star signs",
+  "Versatile":"Able to do many things well",
+  "Maestro":"A master, especially in music",
+  "Reed":"A thin strip that makes sound when blown",
+  "Percussion":"Instruments you strike or shake",
+  "Penance":"Self-punishment to show devotion",
+  "Terminus":"The last stop on a line",
+  "Marsh":"Wet, soft, muddy land",
+  "Jaggery":"Unrefined sugar from sugarcane",
+  "Saffron":"A costly orange-red spice",
+  "Skewered":"Cooked on a thin metal stick",
+  "Memorial":"Something built to remember people",
+  "Sculptures":"Statues carved from stone or metal",
+  "Fragrant":"Smelling sweet and pleasant",
+  "Neighbourhood":"The area around where you live",
+  "Comparison":"Judging two things side by side",
+  "Sleeper":"A spy who stays hidden until needed",
+  "Overflowing":"Spilling over the edge",
+  "Zesty":"Sharp and fresh in taste",
+  "Melody":"A sweet, memorable tune",
+  "Syrupy":"Thick and sugary"
+};
+const meaningOf = hint => (hint && HINT_MEANINGS[hint]) || "";
 CATS.forEach(c=>{ c.items=c.words.map(s=>{ const i=s.indexOf("|"); return {word:s.slice(0,i), hint:s.slice(i+1)}; }); });
 const catById = id => CATS.find(c=>c.id===id);
 const ALL_IDS = CATS.map(c=>c.id);
@@ -252,24 +309,23 @@ function packPicker(sel, onChange){
 }
 
 /* Press-and-hold card: shows while the finger is down, hides on release. */
-function holdCard({pill,role,word,hint,onFirst}){
+function holdCard({role,word,hint,onFirst}){
   const el=h("div",{class:"secret cover",role:"button",tabindex:"0","aria-label":"Press and hold to see your word"});
   let shown=false, timer=null;
-  const pillEl=()=>pill? h("span",{class:"s-cat"},pill) : null;
   const set=(...kids)=>el.replaceChildren(...kids.flat().filter(Boolean));
   const paint=()=>{
     if(shown){
       el.className="secret "+(role==="imposter"?"imp":"crew");
       if(role==="imposter"){
-        set(pillEl(), h("span",{class:"s-big"},"IMPOSTER"),
-          hint? [h("span",{class:"s-small"},"Your hint"), h("span",{class:"s-word"},hint), h("span",{class:"s-note"},"Use it to blend in. Don’t give it away.")]
+        set(h("span",{class:"s-big"},"IMPOSTER"),
+          hint? [h("span",{class:"s-small"},"Your hint"), h("span",{class:"s-word"},hint), meaningOf(hint)? h("span",{class:"s-mean"},"Meaning: "+meaningOf(hint)) : null, h("span",{class:"s-note"},"Use it to blend in. Don’t give it away.")]
               : h("span",{class:"s-note"},"You don’t know the word. Listen, bluff and blend in."));
       } else {
-        set(pillEl(), h("span",{class:"s-small"},"The word is"), h("span",{class:"s-word"},word));
+        set(h("span",{class:"s-small"},"The word is"), h("span",{class:"s-word"},word));
       }
     } else {
       el.className="secret cover";
-      set(pillEl(), h("span",{class:"s-big"},"Hold to reveal"), h("span",{class:"s-note"},"Let go to hide it. Make sure nobody is looking."));
+      set(h("span",{class:"s-big"},"Hold to reveal"), h("span",{class:"s-note"},"Let go to hide it. Make sure nobody is looking."));
     }
   };
   const show=()=>{ if(shown) return; shown=true; S.holding=true; paint(); if(onFirst) onFirst(); };
@@ -351,14 +407,13 @@ function startLocal(){
 }
 function viewLocalTurn(){
   const L=S.local, g=L.game, name=L.players[L.idx], isImp=g.imps.includes(L.idx), last=L.idx===L.players.length-1;
-  const showCat=g.single||!isImp;
   const next=h("button",{class:"btn "+(last?"mint":""),id:"nextbtn",type:"button",disabled:!L.seen,
     onclick:()=>{ L.seen=false; L.idx++; if(L.idx>=L.players.length) go("local-discuss"); else go("local-turn"); }},
     last? "Done. Start the discussion" : "Next player");
   return shell(
     topbar("Player "+(L.idx+1)+" of "+L.players.length,()=>quitLocal(true),"Quit"),
     h("div",null, h("p",{class:"muted"},"This card is for"), h("p",{class:"who"},name)),
-    holdCard({pill:showCat? g.cat.emoji+" "+g.cat.name : null, role:isImp?"imposter":"crew", word:g.item.word, hint:(isImp&&L.hint)?g.item.hint:null,
+    holdCard({role:isImp?"imposter":"crew", word:g.item.word, hint:(isImp&&L.hint)?g.item.hint:null,
       onFirst:()=>{ L.seen=true; const b=document.getElementById("nextbtn"); if(b) b.disabled=false; }}),
     h("p",{class:"muted center"},L.seen?"Seen it? Pass the phone on.":"Press and hold the card. Let go to hide it."),
     next
@@ -658,7 +713,7 @@ function viewRoom(){
   const nameOf=id=>(v.players.find(p=>p.id===id)||{}).name||"Player";
   const gp=v.players.filter(p=>p.inRound);
   const clueText=id=>(v.clues[id]||[]).map(c=>c||"skipped").join(" · ");
-  const card=()=>holdCard({pill:v.cat? v.cat.emoji+" "+v.cat.name : null, role:me.role, word:me.word, hint:me.hint, onFirst:()=>markSeen(v.round)});
+  const card=()=>holdCard({role:me.role, word:me.word, hint:me.hint, onFirst:()=>markSeen(v.round)});
 
   if(phase==="lobby"){
     const n=v.players.filter(p=>p.online).length, st=v.settings;
